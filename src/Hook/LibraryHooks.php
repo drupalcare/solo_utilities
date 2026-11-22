@@ -25,7 +25,7 @@ final class LibraryHooks {
     private readonly ExtensionPathResolver $extensionPathResolver,
     #[Autowire(service: 'logger.channel.solo_utilities')]
     private readonly LoggerInterface $logger,
-    #[Autowire('%app.root%')]
+    #[Autowire(param: 'app.root')]
     private readonly string $root,
   ) {}
 
