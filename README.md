@@ -7,6 +7,8 @@ site builders who use Solo and for developers who maintain a Solo sub-theme.
 
 - Project page: [drupal.org/project/solo_utilities](https://www.drupal.org/project/solo_utilities)
 - Issue queue: [drupal.org/project/issues/solo_utilities](https://www.drupal.org/project/issues/solo_utilities)
+- Documentation: [docs.flashwebcenter.com/solo-utilities](https://docs.flashwebcenter.com/solo-utilities)
+- Demo: [solo.flashwebcenter.com/solo/utilities](https://solo.flashwebcenter.com/solo/utilities)
 
 
 ## Table of contents

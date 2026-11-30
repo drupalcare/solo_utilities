@@ -1,5 +1,5 @@
 ((Drupal) => {
-  // Deprecated in 2.0, removed in the next major: the old behavior name
+  // Deprecated in 2.0, still supported: the old behavior name
   // ColorSchemesRules reads and writes Drupal.behaviors.soloUtilitiesColorSchemesRules.
   // It is not enumerable, so Drupal.attachBehaviors() runs it once.
   if (
@@ -24,7 +24,7 @@
       }
 
       // Get the stored value from the form state
-      // Deprecated in 2.0, removed in the next major: data-default-value.
+      // Deprecated in 2.0, still supported: data-default-value.
       const storedValue =
         themeSelect.getAttribute('data-solo-default-value') ??
         themeSelect.getAttribute('data-default-value');

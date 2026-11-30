@@ -103,16 +103,16 @@ final class ColorSchemesNegotiator {
   /**
    * Evaluates the rules and returns the scheme to load.
    *
+   * Returns the same scheme as ::negotiate(). It is kept so code written for
+   * Solo Utilities 1 keeps working; new code should call ::negotiate() and
+   * apply its cacheability to the render array.
+   *
    * @return string|null
    *   The scheme of the first matching rule, or NULL if none matched.
    *
-   * @deprecated in solo_utilities:2.0.0 and is removed from
-   *   solo_utilities:3.0.0. Use ::negotiate() instead and apply its
-   *   cacheability to the render array.
-   * @see https://www.drupal.org/node/0000000
+   * @see https://docs.flashwebcenter.com/solo/upgrading-from-solo-1
    */
   public function evaluateRules(): ?string {
-    @trigger_error(__METHOD__ . '() is deprecated in solo_utilities:2.0.0 and is removed from solo_utilities:3.0.0. Use ::negotiate() instead and apply its cacheability to the render array. See https://www.drupal.org/node/0000000', E_USER_DEPRECATED);
     return $this->negotiate()->scheme;
   }
 

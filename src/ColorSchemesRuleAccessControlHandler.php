@@ -13,7 +13,7 @@ use Drupal\Core\Session\AccountInterface;
  * Defines the access control handler for the color_schemes_rule entity type.
  *
  * Each check also accepts the deprecated 1.x permission name, so a role keeps
- * access until drush updatedb moves its grant. The old names go in 3.0.0.
+ * access until drush updatedb moves its grant. The old names stay defined.
  *
  * @internal
  */

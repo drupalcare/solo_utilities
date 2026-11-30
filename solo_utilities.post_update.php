@@ -8,11 +8,9 @@
 declare(strict_types=1);
 
 use Drupal\Core\Utility\UpdateException;
-use Drupal\solo_utilities\Migration\SoloClassMap;
-use Drupal\solo_utilities\Migration\StoredClassMigrator;
 use Drupal\solo_utilities\Settings\ChoiceNormalizer;
 use Drupal\solo_utilities\Theme\SoloThemeDetection;
-use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
+use Drupal\solo_utilities\Upgrade\PostMigrationSteps;
 use Drupal\solo_utilities\Upgrade\SettingsMigrator;
 
 /**
@@ -30,6 +28,7 @@ function solo_utilities_post_update_migrate_theme_settings(array &$sandbox): str
     $sandbox['themes'] = $migrator->themes();
     $sandbox['total'] = count($sandbox['themes']);
     $sandbox['failed'] = [];
+    $sandbox['changed'] = [];
     $sandbox['summary'] = [];
     $sandbox['unprovable'] = $migrator->reportUnprovable();
   }
@@ -38,6 +37,9 @@ function solo_utilities_post_update_migrate_theme_settings(array &$sandbox): str
   if (is_string($theme)) {
     $report = [];
     if ($migrator->tryMigrate($theme, FALSE, $report)) {
+      if (!empty($report['changed'])) {
+        $sandbox['changed'][] = $theme;
+      }
       foreach (['unknown' => 'left in place', 'unmovable' => 'not moved'] as $list => $label) {
         if ($report[$list] !== []) {
           $sandbox['summary'][] = $theme . ' ' . $label . ': ' . implode(', ', $report[$list]);
@@ -59,7 +61,7 @@ function solo_utilities_post_update_migrate_theme_settings(array &$sandbox): str
     throw new UpdateException('Solo settings were not migrated for: ' . implode(', ', $sandbox['failed']) . '. Those themes are unchanged; see the log, then run updates again.');
   }
 
-  $lines = ['Solo settings migrated for ' . $sandbox['total'] . ' theme(s).'];
+  $lines = ['Solo settings checked for ' . $sandbox['total'] . ' theme(s); changed for ' . count($sandbox['changed']) . ($sandbox['changed'] !== [] ? ': ' . implode(', ', $sandbox['changed']) : '') . '.'];
   if ($sandbox['unprovable'] !== []) {
     $lines[] = 'No provable theme on disk, not touched: ' . implode(', ', $sandbox['unprovable']);
   }
@@ -74,30 +76,15 @@ function solo_utilities_post_update_rename_classes_in_inline_css(): string {
   // the setting is already at its Solo 2 key, custom_code.inline_css. Only
   // this theme-owned setting changes here; theme files, Block Class, Views,
   // text formats and content are the site's and change only through
-  // drush solo:migrate-classes, which reports before it writes.
+  // drush solo:migrate-classes, which reports before it writes. The step lives
+  // in PostMigrationSteps, which hook_modules_installed also calls.
   try {
-    $migrator = new StoredClassMigrator(
-      SoloClassMap::migrator(),
-      \Drupal::configFactory(),
-      \Drupal::entityTypeManager(),
-      \Drupal::service('entity_field.manager'),
-      \Drupal::service(SoloThemeDetectionInterface::class),
-      \Drupal::database(),
-      \Drupal::time(),
-      \Drupal::hasService('inline_block.usage') ? \Drupal::service('inline_block.usage') : NULL,
-    );
-    $rows = $migrator->inlineCss(TRUE);
+    $result = \Drupal::service(PostMigrationSteps::class)->renameInlineCssClasses();
   }
   catch (\RuntimeException $e) {
     throw new UpdateException('Solo inline CSS classes were not renamed: ' . $e->getMessage() . ' Nothing was changed; run updates again.');
   }
-  $renamed = count(array_filter($rows, static fn (array $row): bool => $row['note'] === ''));
-  $review = count($rows) - $renamed;
-  $message = 'Solo inline CSS: ' . $renamed . ' line(s) renamed.';
-  if ($review > 0) {
-    $message .= ' ' . $review . ' item(s) to check by hand: run drush solo:migrate-classes <theme> --stored to list them.';
-  }
-  return $message;
+  return PostMigrationSteps::describeRename($result);
 }
 
 /**
@@ -246,20 +233,8 @@ function solo_utilities_post_update_raise_popup_login_z_index(): string {
   // (5001) and the fixed search and cookies (5000). A stored value below the
   // floor is set to 10000, the install default. Idempotent: a value at or above
   // the floor is never touched, and 10000 is above it, so a second run finds
-  // nothing. A missing or non-numeric value is left alone.
-  $floor = 5002;
-  $themes = array_keys(\Drupal::service(SoloThemeDetection::class)->installedThemes());
-  $changed = [];
-  foreach ($themes as $theme) {
-    $config = \Drupal::configFactory()->getEditable($theme . '.settings');
-    if ($config->isNew()) {
-      continue;
-    }
-    $value = $config->get('popup_login.z_index');
-    if (is_numeric($value) && (int) $value < $floor) {
-      $config->set('popup_login.z_index', 10000)->save();
-      $changed[] = $theme . ' ' . (int) $value;
-    }
-  }
-  return 'Solo popup login z-index raised to 10000 where it was below ' . $floor . ': ' . ($changed === [] ? 'none' : implode(', ', $changed)) . '.';
+  // nothing. A missing or non-numeric value is left alone. The step lives in
+  // PostMigrationSteps, which hook_modules_installed also calls.
+  $changed = \Drupal::service(PostMigrationSteps::class)->raisePopupLoginZindex();
+  return PostMigrationSteps::describeZindex($changed);
 }

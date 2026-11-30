@@ -152,7 +152,7 @@ def sections(classes, renames, variables):
                 [[k, v["new"]] for k, v in (ren.get("classes") or {}).items()], "A Solo 1 name above already points at the final name."))
     out.append(("libraries", "Library ids", ("Old id", "New id", "Action"),
                 [[k, v["new"], v["action"]] for k, v in (ren.get("libraries") or {}).items()],
-                "`alias`: the old id keeps working until the next major release and Drupal logs a deprecation. "
+                "`alias`: the old id keeps working and Drupal logs a deprecation. "
                 "`report-only`: the old library was split, so pick the new ids that you need."))
     out.append(("files", "Files moved, renamed, split or merged", ("Old path", "New path", "What"),
                 [[k, v["new"], v.get("op", "")] for k, v in (ren.get("files") or {}).items()],
@@ -161,7 +161,7 @@ def sections(classes, renames, variables):
     for kind in JS_KINDS:
         rows = [[k, v["new"], v["action"]] for k, v in js.items() if v.get("kind") == kind]
         out.append(("js-" + kind, KIND_TITLES[kind], ("Old", "New", "Action"), rows,
-                    "`alias`: the old name keeps working for one major release. `report-only`: pick the new name by hand." if kind == "behavior" else ""))
+                    "`alias`: the old name keeps working. `report-only`: pick the new name by hand." if kind == "behavior" else ""))
     out.append(("variables", "CSS variables (region colors)", ("Old", "New"), pairs(variables.get("removed") or {}),
                 "An old name still reads the new one (a deprecated archive file in Solo). A rule that sets an old name no longer changes anything: rewrite it."))
     frozen = classes.get("frozen") or []
@@ -200,7 +200,7 @@ What the command changes, by kind:
 | JavaScript names | `.js` (data attributes and once ids also `.css .twig`) | `.theme .php .module .inc` |
 | Files moved or renamed | never | every file type it reads |
 
-`--ext=css,js` narrows the file types. Other `.yml` files, `*.min.*`, `node_modules`, `vendor`, `dist` and `.git` are never read. Old library ids keep working as deprecated aliases for one major release, so a missed id is a log line, not a broken page.
+`--ext=css,js` narrows the file types. Other `.yml` files, `*.min.*`, `node_modules`, `vendor`, `dist` and `.git` are never read. Old library ids keep working as deprecated aliases, so a missed id is a log line, not a broken page.
 
 What `--stored` covers: the Solo inline CSS setting (`custom_code.inline_css`, also renamed automatically by `drush updb`), Block Class classes, Views CSS, row and field classes, and text format allowed tags with the matching CKEditor 5 settings. `--content` renames only ids, in formatted text fields and menu link attributes.
 

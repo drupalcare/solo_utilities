@@ -7,7 +7,7 @@
 # 1.x name maps straight to its final name; edit the 1.x row only when the 1.x meaning changes.
 # Row: 'old': {new, action[, kind|op]}. Actions:
 #   rewrite      the tool rewrites the old name where the file type allows; elsewhere it reports.
-#   alias        as rewrite, and the old name keeps working in Solo for one major (a deprecated library id, a second JS
+#   alias        as rewrite, and the old name keeps working in Solo (a deprecated library id, a second JS
 #                behavior name, both data attributes read). Informational for the reader of the list.
 #   report-only  the tool never rewrites: the new name is not one name (a split or a merge), or the place is not safe to edit.
 #                `new` then lists the replacements for a person to pick.

@@ -8,6 +8,7 @@ use Drupal\Core\Config\ConfigInstallerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Update\UpdateRegistry;
 use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
+use Drupal\solo_utilities\Upgrade\PostMigrationSteps;
 use Drupal\solo_utilities\Upgrade\SettingsMap;
 use Drupal\solo_utilities\Upgrade\SettingsMigrator;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -31,6 +32,7 @@ final class SettingsUpgradeHooks {
     private readonly ConfigInstallerInterface $configInstaller,
     #[Autowire(service: 'update.post_update_registry')]
     private readonly UpdateRegistry $postUpdateRegistry,
+    private readonly PostMigrationSteps $steps,
   ) {}
 
   /**
@@ -90,11 +92,31 @@ final class SettingsUpgradeHooks {
     if ($is_syncing || !in_array('solo_utilities', $modules, TRUE)) {
       return;
     }
-    $failed = $this->migrator->migrateAll();
+    $failed = $this->migrator->migrateAll($checked, $changed);
     if ($failed !== []) {
       $this->postUpdateRegistry->filterOutInvokedUpdatesByExtension('solo_utilities');
       throw new \RuntimeException('Solo settings were not migrated for: ' . implode(', ', $failed) . '. Those themes are unchanged; see the log, then run updates again.');
     }
+    // The two post-updates that read the migrated settings would be skipped
+    // here too, so they run now, in their post-update order. Both are
+    // idempotent: on failure the re-opened post-updates repeat them safely.
+    // The other post-updates have nothing to do on a new install: no role
+    // holds a Color Schemes Rules permission and no rule exists before this
+    // module, and migrateAll() already normalised every choice setting.
+    try {
+      $renamed = $this->steps->renameInlineCssClasses();
+      $raised = $this->steps->raisePopupLoginZindex();
+    }
+    catch (\Throwable $e) {
+      $this->postUpdateRegistry->filterOutInvokedUpdatesByExtension('solo_utilities');
+      throw new \RuntimeException('Solo settings were migrated, but renaming the inline CSS classes or raising the popup login z-index failed (' . $e::class . '). See the log, then run updates again.', 0, $e);
+    }
+    // Solo's post-update, which triggered this install, returns this text so
+    // the site owner sees the same facts as on a site that had the module.
+    $this->steps->rememberInstallSummary(
+      'Solo Utilities enabled. Solo settings checked for ' . $checked . ' theme(s); changed for ' . count($changed) . ($changed !== [] ? ': ' . implode(', ', $changed) : '') . '. '
+      . PostMigrationSteps::describeRename($renamed) . ' ' . PostMigrationSteps::describeZindex($raised)
+    );
   }
 
   /**

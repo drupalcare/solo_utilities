@@ -17,7 +17,7 @@ use Drupal\Component\Serialization\Yaml;
  * - libraries/solo-components.json: "libraries" (the component and feature
  *   libraries) and "globs" (libraries built from a file pattern).
  *
- * Every renamed library keeps its previous id for one major version as a
+ * Every renamed library keeps its previous id as a
  * deprecated alias, built from the same data as the new library and never typed
  * twice: a component record carries "was", a glob rule carries "prefix" and
  * "strip", and fonts, schemes and breakpoints derive the previous id from the
@@ -41,7 +41,7 @@ final class SoloLibraryDefinitions {
    *
    * %library_id% is Drupal's own placeholder, filled with the old id.
    */
-  private const ALIAS_MESSAGE = 'The %library_id% asset library is deprecated in solo 2.0.0 and is removed from solo 3.0.0. Use {use} instead.';
+  private const ALIAS_MESSAGE = 'The %library_id% asset library is deprecated in solo 2.0.0. Use {use} instead.';
 
   /**
    * Font category: stylesheet directory and CSS weight.

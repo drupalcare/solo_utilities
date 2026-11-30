@@ -230,6 +230,16 @@ services:
       - '@extension.list.theme'
       - '@extension.list.module'
       - '@Drupal\solo_utilities\Settings\ChoiceNormalizer'
+  Drupal\solo_utilities\Upgrade\PostMigrationSteps:
+    autowire: false
+    arguments:
+      - '@config.factory'
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+      - '@Drupal\solo_utilities\Theme\SoloThemeDetectionInterface'
+      - '@database'
+      - '@datetime.time'
+      - '@?inline_block.usage'
   Drupal\solo_utilities\Upgrade\UpgradeOverview:
     autowire: false
     arguments:

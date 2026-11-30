@@ -218,14 +218,26 @@ final class SettingsMigrator {
   /**
    * Migrates every theme in the chain; one failure does not stop the others.
    *
+   * @param int $checked
+   *   Set to the number of themes checked.
+   * @param list<string> $changed
+   *   Set to the themes whose settings changed.
+   *
    * @return list<string>
    *   The themes that failed.
    */
-  public function migrateAll(): array {
+  public function migrateAll(int &$checked = 0, array &$changed = []): array {
     $failed = [];
+    $checked = 0;
+    $changed = [];
     foreach ($this->themes() as $theme) {
-      if (!$this->tryMigrate($theme)) {
+      $checked++;
+      $report = [];
+      if (!$this->tryMigrate($theme, FALSE, $report)) {
         $failed[] = $theme;
+      }
+      elseif (!empty($report['changed'])) {
+        $changed[] = $theme;
       }
     }
     return $failed;

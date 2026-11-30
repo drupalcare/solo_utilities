@@ -83,7 +83,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
       "#title" => $this->t("Enable px-based global website width"),
       "#default_value" => $settings->get('layout.width.use_pixels'),
       "#states" => CompatibilityRules::states('C14', 'layout.width.use_pixels'),
-      "#description" => $this->t("Switches the website's width from rem units to fixed pixel-based widths. <a href='https://alaahaddad.com/node/70' target='_blank' rel='noopener'>Learn more</a>."),
+      "#description" => $this->t("Switches the website's width from rem units to fixed pixel-based widths. <a href='https://docs.flashwebcenter.com/solo/site-width-breakpoints-and-spacing' target='_blank' rel='noopener'>Learn more</a>."),
     ];
 
     $form["solo_settings"]["settings_global_misc"]["layout_dimensions"]["layout__width__global"] = [
