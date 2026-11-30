@@ -92,6 +92,8 @@ final class SettingsUpgradeHooks {
     if ($is_syncing || !in_array('solo_utilities', $modules, TRUE)) {
       return;
     }
+    $checked = 0;
+    $changed = [];
     $failed = $this->migrator->migrateAll($checked, $changed);
     if ($failed !== []) {
       $this->postUpdateRegistry->filterOutInvokedUpdatesByExtension('solo_utilities');
