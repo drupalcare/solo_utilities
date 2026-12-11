@@ -94,7 +94,7 @@ final class FormDecorator {
   /**
    * Adds the state, field, type and date classes of a form element.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The form element template variables.
    */
   public function preprocessFormElement(array &$variables): void {
@@ -138,7 +138,7 @@ final class FormDecorator {
   /**
    * Adds the form item label class.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The form element label template variables.
    */
   public function preprocessFormElementLabel(array &$variables): void {
@@ -148,7 +148,7 @@ final class FormDecorator {
   /**
    * Adds an input's type, size and upload classes, and its title attribute.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The input template variables.
    */
   public function preprocessInput(array &$variables): void {
@@ -196,7 +196,7 @@ final class FormDecorator {
   /**
    * Adds a fieldset's uniform type and inline-ready classes.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The fieldset template variables.
    */
   public function preprocessFieldset(array &$variables): void {
@@ -224,7 +224,7 @@ final class FormDecorator {
   /**
    * Marks the entity reference fields inside a form.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The form template variables.
    */
   public function preprocessForm(array &$variables): void {
@@ -236,7 +236,7 @@ final class FormDecorator {
   /**
    * Adds a container's Ajax, child count, button and field type classes.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The container template variables.
    */
   public function preprocessContainer(array &$variables): void {
@@ -287,7 +287,7 @@ final class FormDecorator {
   /**
    * Adds a multiple-value form's item count and tabledrag classes.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The field multiple value form template variables.
    */
   public function preprocessFieldMultipleValueForm(array &$variables): void {
@@ -304,7 +304,7 @@ final class FormDecorator {
   /**
    * Marks the sortable headings of a Views table.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The Views table template variables.
    */
   public function preprocessViewsTable(array &$variables): void {

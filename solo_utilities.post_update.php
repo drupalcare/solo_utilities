@@ -170,6 +170,7 @@ function solo_utilities_post_update_color_schemes_rule_weights(): string {
   // keep theirs. It runs only while a tie exists; afterwards there is none, so
   // a second run changes nothing.
   $storage = \Drupal::entityTypeManager()->getStorage('color_schemes_rule');
+  /** @var array<string, \Drupal\Core\Config\Entity\ConfigEntityInterface> $rules */
   $rules = $storage->loadMultiple();
   $weights = [];
   foreach ($rules as $rule) {

@@ -32,7 +32,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for form-element.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_form_element', order: Order::Last)]
@@ -45,7 +45,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for form-element-label.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_form_element_label', order: Order::Last)]
@@ -58,7 +58,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for input.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_input', order: Order::Last)]
@@ -71,7 +71,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for fieldset.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_fieldset', order: Order::Last)]
@@ -84,7 +84,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for form.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_form', order: Order::Last)]
@@ -97,7 +97,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for container.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_container', order: Order::Last)]
@@ -110,7 +110,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for field-multiple-value-form.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_field_multiple_value_form', order: Order::Last)]
@@ -123,7 +123,7 @@ final class FormElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for views-view-table.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_views_view_table', order: Order::Last)]

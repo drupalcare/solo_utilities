@@ -106,7 +106,7 @@ class InstallPathPostMigrationStepsTest extends KernelTestBase {
   /**
    * The install leaves the summary Solo's post-update returns to the owner.
    */
-  public function testInstallLeavesASummaryWithTheCounts(): void {
+  public function testInstallLeavesSummaryWithTheCounts(): void {
     $this->container->get('module_installer')->install(['solo_utilities']);
 
     // The module installer rebuilds the container; read the live one.

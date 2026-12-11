@@ -16,9 +16,7 @@ use Drupal\Core\Entity\Query\QueryInterface;
 use Drupal\Core\Entity\RevisionableInterface;
 use Drupal\Core\Entity\RevisionableStorageInterface;
 use Drupal\Core\Entity\RevisionLogInterface;
-use Drupal\Core\Entity\SynchronizableInterface;
 use Drupal\layout_builder\InlineBlockUsageInterface;
-use Drupal\layout_builder\Section;
 use Drupal\layout_builder\SectionListInterface;
 use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
 
@@ -328,7 +326,7 @@ final class StoredClassMigrator {
       }
       return $migrated['renamed'] === [] ? NULL : $migrated['value'];
     };
-    $remaining = array_values($units);
+    $remaining = $units;
     foreach ($remaining as $index => $unit) {
       $outcome = $this->handleUnit($unit, $apply, $transform, $revisionUid, self::LOG_MESSAGE, $result['rows'], $result['summary']);
       if ($outcome['error'] !== NULL) {
@@ -510,7 +508,7 @@ final class StoredClassMigrator {
       $all = array_values($storage->getQuery()->accessCheck(FALSE)->sort('id')->execute());
       foreach (array_chunk($all, self::BATCH) as $chunk) {
         foreach ($storage->loadMultiple($chunk) as $link) {
-          if ($link instanceof ContentEntityInterface && $link->hasField('link') && !$link->get('link')->isEmpty()) {
+          if ($link->hasField('link') && !$link->get('link')->isEmpty()) {
             $options = $link->get('link')->first()?->get('options')->getValue();
             $id = is_array($options) ? ($options['attributes']['id'] ?? NULL) : NULL;
             if (is_string($id) && $this->engine->newId($id) !== NULL) {
@@ -636,7 +634,7 @@ final class StoredClassMigrator {
         $revisions = ['default' => $entity];
         // Read before anything is saved: saving the default revision makes it
         // the latest, and the draft would then be lost from sight.
-        if ($entity instanceof RevisionableInterface && $storage instanceof RevisionableStorageInterface && $entity->getEntityType()->isRevisionable()) {
+        if ($storage instanceof RevisionableStorageInterface && $entity->getEntityType()->isRevisionable()) {
           $latestId = $storage->getLatestRevisionId($id);
           if ($latestId !== NULL && (string) $latestId !== (string) $entity->getRevisionId()) {
             $pending = $storage->loadRevision($latestId);
@@ -941,9 +939,7 @@ final class StoredClassMigrator {
   private static function replaceSections(SectionListInterface $list, array $sections): void {
     $list->removeAllSections();
     foreach ($sections as $section) {
-      if ($section instanceof Section) {
-        $list->appendSection($section);
-      }
+      $list->appendSection($section);
     }
   }
 
@@ -954,7 +950,7 @@ final class StoredClassMigrator {
    * content moderation from changing which revision is the default one.
    */
   private static function prepareRevision(ContentEntityInterface $entity, int $revisionUid, string $message, int $time): void {
-    if ($entity instanceof RevisionableInterface && $entity->getEntityType()->isRevisionable()) {
+    if ($entity->getEntityType()->isRevisionable()) {
       $entity->setNewRevision(TRUE);
       if ($entity instanceof RevisionLogInterface) {
         $entity->setRevisionLogMessage($message);
@@ -962,9 +958,7 @@ final class StoredClassMigrator {
         $entity->setRevisionCreationTime($time);
       }
     }
-    if ($entity instanceof SynchronizableInterface) {
-      $entity->setSyncing(TRUE);
-    }
+    $entity->setSyncing(TRUE);
   }
 
   /**

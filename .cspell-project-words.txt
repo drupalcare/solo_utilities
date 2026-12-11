@@ -39,3 +39,8 @@ conds
 badhex
 # Deliberate typo used by the generator self-test to prove its drift check goes red
 globl
+# Method, array key and domain names quoted in code and docs
+drupalsettings
+flashwebcenter
+nlink
+zindex

@@ -25,7 +25,7 @@ final class ContentPreprocessor {
   /**
    * Applies the date format, comment link rule and reading mode to a node.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The node template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -49,7 +49,7 @@ final class ContentPreprocessor {
   /**
    * Names the referenced entity type on an entity reference field.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The field template variables.
    */
   public function preprocessField(array &$variables): void {
@@ -65,7 +65,7 @@ final class ContentPreprocessor {
   /**
    * Removes the prefix from the items of a node's created field.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The field template variables.
    */
   public function preprocessFieldNodeCreated(array &$variables): void {
@@ -77,7 +77,7 @@ final class ContentPreprocessor {
   /**
    * Adds the caption class.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The filter caption template variables.
    */
   public function preprocessFilterCaption(array &$variables): void {

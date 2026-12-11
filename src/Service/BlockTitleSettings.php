@@ -66,7 +66,7 @@ final class BlockTitleSettings implements ContainerInjectionInterface {
    *   The entity type id.
    * @param \Drupal\block\BlockInterface $block
    *   The block being built.
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The block form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.

@@ -43,11 +43,11 @@ final class SiteFeatureHooks {
    *
    * Theme scope: none. Reads no theme; the help page is theme independent.
    *
-   * @return string|array<string, mixed>|null
-   *   The help text or render array, or NULL for other routes.
+   * @return string|null
+   *   The help text, or NULL for other routes.
    */
   #[Hook('help')]
-  public function help(string $route_name, RouteMatchInterface $route_match): string|array|NULL {
+  public function help(string $route_name, RouteMatchInterface $route_match): string|NULL {
     if ($route_name !== 'help.page.solo_utilities') {
       return NULL;
     }
@@ -78,7 +78,7 @@ final class SiteFeatureHooks {
    * field must still show. isActive() would remove the feature. Solo's own node
    * form template runs only with Solo active, after the width field is added.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
@@ -261,7 +261,7 @@ final class SiteFeatureHooks {
    * Theme scope: default. Block forms render under the admin theme; the
    * setting is read from the default theme.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
@@ -355,7 +355,7 @@ final class SiteFeatureHooks {
    * Theme scope: default. Kept as before: the flag is read from the default
    * theme. Candidate for active; owner decision.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_block')]

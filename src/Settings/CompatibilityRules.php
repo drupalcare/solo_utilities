@@ -72,7 +72,9 @@ final class CompatibilityRules {
     }
     $when = $rule['when'][0];
     $segments = explode('.', $when['path']);
-    $name = array_shift($segments) . ($segments === [] ? '' : '[' . implode('][', $segments) . ']');
+    // First segment bare, every later one bracketed:
+    // layout.width.global becomes layout[width][global].
+    $name = $segments[0] . implode('', array_map(static fn (string $segment): string => '[' . $segment . ']', array_slice($segments, 1)));
     /** @var string $when_value */
     $when_value = $when['value'];
     $condition = match ($when_value) {

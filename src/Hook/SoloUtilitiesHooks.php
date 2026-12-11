@@ -67,7 +67,7 @@ final class SoloUtilitiesHooks {
   /**
    * Does nothing; see the class comment.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
@@ -78,7 +78,7 @@ final class SoloUtilitiesHooks {
   /**
    * Does nothing; see the class comment.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   Template variables.
    */
   public function preprocessBlock(array &$variables): void {

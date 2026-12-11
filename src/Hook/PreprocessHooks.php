@@ -36,7 +36,7 @@ final class PreprocessHooks {
   /**
    * Implements hook_preprocess_HOOK() for html.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_html', order: Order::Last)]
@@ -52,7 +52,7 @@ final class PreprocessHooks {
   /**
    * Implements hook_preprocess_HOOK() for page.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_page', order: Order::Last)]

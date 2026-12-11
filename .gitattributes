@@ -1,0 +1,11 @@
+# Development files: kept in git, left out of the drupal.org release package
+# (drupal.org packages releases with git archive, which honours export-ignore).
+# Tests, the CI file and the phpcs/phpstan configs stay in the package, as
+# paragraphs_bundles does; the CI helper scripts below do not.
+# Nothing under scripts/ is read at runtime: the runtime copies live in
+# config/map/ and src/ (src/Upgrade/SettingsMap.php names its source).
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/AGENTS.md export-ignore
+/.cspell-project-words.txt export-ignore
+/scripts/** export-ignore

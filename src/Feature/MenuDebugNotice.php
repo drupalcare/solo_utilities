@@ -29,7 +29,7 @@ final class MenuDebugNotice {
   /**
    * Attaches the debug tools when the setting is on.
    *
-   * @param array<string, mixed> $attachments
+   * @param array<mixed> $attachments
    *   The page attachments.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

@@ -154,6 +154,7 @@ class SoloThemeDetectionTest extends KernelTestBase {
     $this->setDefaultTheme('a_theme_that_is_not_installed');
     $this->assertFalse($this->detection()->isDefault());
     // The page hook that took every page down in 1.0.7 (now PreprocessHooks).
+    /** @var array<mixed> $variables */
     $variables = [];
     $this->container->get(PreprocessHooks::class)->preprocessPage($variables);
     $this->assertSame([], $variables);

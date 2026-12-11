@@ -32,7 +32,7 @@ final class PageElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for breadcrumb.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_breadcrumb', order: Order::Last)]
@@ -45,7 +45,7 @@ final class PageElementHooks {
   /**
    * Implements hook_preprocess_HOOK() for maintenance-page.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_maintenance_page', order: Order::Last)]

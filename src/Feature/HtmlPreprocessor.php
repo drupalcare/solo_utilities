@@ -52,7 +52,7 @@ final class HtmlPreprocessor {
   /**
    * Fills the html template variables.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The html template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -99,7 +99,7 @@ final class HtmlPreprocessor {
   /**
    * Links the imported Google font stylesheet, when its URL is allowed.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The html template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

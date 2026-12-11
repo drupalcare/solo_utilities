@@ -47,7 +47,7 @@ final class SettingsFormValidator {
   /**
    * Validates the submitted values.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   Its state.

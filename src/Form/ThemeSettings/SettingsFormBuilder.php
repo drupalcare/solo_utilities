@@ -166,7 +166,7 @@ final class SettingsFormBuilder {
   /**
    * Adds every section and both handlers to the form.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The system_theme_settings form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   Its state.
@@ -344,7 +344,7 @@ TWIG,
    * With no script every section stays open, one after another, and the
    * navigation is a list of jump links. The script then shows one at a time.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param array<string, array<string, string|\Stringable>> $groups
    *   The occupied regions of each group.
@@ -576,7 +576,9 @@ TWIG,
         continue;
       }
       if (isset($child['#parents']) && count($child['#parents']) > 1) {
-        $posted[implode('.', $child['#parents'])] = $child['#parents'];
+        /** @var list<string> $parents */
+        $parents = $child['#parents'];
+        $posted[implode('.', $parents)] = $parents;
       }
       $this->collectPosted($child, $posted);
     }
@@ -588,7 +590,7 @@ TWIG,
    * A group with no occupied region has no section; 1.x posted 0 for this
    * toggle in that case, and the submit handler then clears the overrides.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param array<string, list<string>> $posted
    *   Collected #parents, keyed by dotted path.
@@ -614,7 +616,7 @@ TWIG,
    * Core saves each top-level value whole and replaces what was stored, so the
    * children of a region whose section is not shown would otherwise be deleted.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param array<string, list<string>> $posted
    *   Collected #parents, keyed by dotted path.
@@ -632,7 +634,7 @@ TWIG,
   /**
    * Adds a value element for each stored leaf below a path no element posts.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param list<string> $parents
    *   The path being walked.

@@ -20,7 +20,7 @@ final class MaintenancePage {
    *
    * Core then says "Drupal", which does not belong on a site or update page.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The maintenance page template variables.
    */
   public function preprocess(array &$variables): void {

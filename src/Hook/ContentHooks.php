@@ -35,7 +35,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for node.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_node', order: Order::Last)]
@@ -48,7 +48,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for field.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_field', order: Order::Last)]
@@ -61,7 +61,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for field--node--created.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_field__node__created', order: Order::Last)]
@@ -74,7 +74,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for filter-caption.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_filter_caption', order: Order::Last)]
@@ -87,7 +87,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for search-result.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_search_result', order: Order::Last)]
@@ -100,7 +100,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for comment.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_comment', order: Order::Last)]
@@ -113,7 +113,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for field--comment.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_field__comment', order: Order::Last)]
@@ -126,7 +126,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for menu.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_menu', order: Order::Last)]
@@ -139,7 +139,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for menu--primary-menu.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_menu__primary_menu', order: Order::Last)]
@@ -152,7 +152,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for menu--primary-sidebar-menu.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_menu__primary_sidebar_menu', order: Order::Last)]
@@ -165,7 +165,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for menu--account.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_menu__account', order: Order::Last)]
@@ -178,7 +178,7 @@ final class ContentHooks {
   /**
    * Implements hook_preprocess_HOOK() for menu-local-task.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_menu_local_task', order: Order::Last)]

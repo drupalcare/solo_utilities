@@ -28,7 +28,7 @@ final class BodyClasses {
   /**
    * Adds the classes to the variables of the html template.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The html template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -88,7 +88,7 @@ final class BodyClasses {
   /**
    * Adds the font size and region gap classes to the html element.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The html template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

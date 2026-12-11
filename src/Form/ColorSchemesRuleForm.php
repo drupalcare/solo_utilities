@@ -224,7 +224,7 @@ class ColorSchemesRuleForm extends EntityForm {
   /**
    * {@inheritdoc}
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
@@ -257,7 +257,7 @@ class ColorSchemesRuleForm extends EntityForm {
   /**
    * {@inheritdoc}
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.

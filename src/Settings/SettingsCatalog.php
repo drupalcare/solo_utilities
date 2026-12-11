@@ -362,7 +362,7 @@ final class SettingsCatalog {
   private function loadDefinition(): array {
     if ($this->definition === NULL) {
       $definition = $this->typedConfigManager->getDefinition(self::SCHEMA_TYPE);
-      $this->definition = is_array($definition) ? $definition : [];
+      $this->definition = $definition;
     }
     return $this->definition;
   }

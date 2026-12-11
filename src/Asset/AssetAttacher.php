@@ -67,7 +67,7 @@ final class AssetAttacher {
    * the rules inline so the page keeps its look and stays 200 even when the
    * disk refuses the write.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -90,7 +90,7 @@ final class AssetAttacher {
    * Covers fonts, the icon library, W3.CSS, reveal on scroll, colored tabs and
    * the color scheme.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -143,7 +143,7 @@ final class AssetAttacher {
    * The named exception to "CSS goes in a file": it must paint before any
    * stylesheet. The caller decides whether this request shows the preloader.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -161,7 +161,7 @@ final class AssetAttacher {
    *
    * The caller decides whether this request shows text.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -176,7 +176,7 @@ final class AssetAttacher {
   /**
    * Attaches the theme's library, or inline rules when it cannot be used yet.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -250,7 +250,7 @@ final class AssetAttacher {
    * (recorded in solo.libraries.yml). The hashed name replaces 1.x's query
    * string, as new content has a new URL.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -282,7 +282,7 @@ final class AssetAttacher {
   /**
    * Attaches the color scheme: a matching rule wins over the stored choice.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -314,7 +314,7 @@ final class AssetAttacher {
   /**
    * Attaches one font library from a stored font name.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -340,7 +340,7 @@ final class AssetAttacher {
    * An unknown library is dropped here so that a stale setting cannot reach the
    * asset resolver.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $theme
    *   The theme machine name.
@@ -360,7 +360,7 @@ final class AssetAttacher {
   /**
    * Attaches a style tag to the document head.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array to attach to.
    * @param string $key
    *   The unique head key.
@@ -385,7 +385,7 @@ final class AssetAttacher {
   /**
    * Adds the settings' cache tags to a render array.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   A render array.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The theme's settings.

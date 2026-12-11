@@ -79,7 +79,7 @@ final class PageTitleSection implements SettingsSectionInterface {
         "#parents" => ['page_title', 'google_font'],
         "#type" => "select",
         "#title" => $this->t("Page title fonts"),
-        "#description"   => $this->t("Imported only: not applied to any HTML tag by default. Each of the 25 fonts has a CSS class you can apply to any HTML tag; Eagle Lake, for example, uses <code>eagle-lake</code>. <a target='_blank' rel='noopener' href='https://unitedstarsofamerica.com/node/394'>Live demo of all available fonts</a>."),
+        "#description"   => $this->t("Imported only: not applied to any HTML tag by default. Each of the 25 fonts has a CSS class you can apply to any HTML tag; Eagle Lake, for example, uses <code>eagle-lake</code>. <a target='_blank' rel='noopener' href='https://solo.flashwebcenter.com/solo/features/google-fonts-site-name-title-examples'>Live demo of all available fonts</a>."),
         "#options" => $this->options->nameTitleGoogleFont(),
         "#default_value" => $settings->get('page_title.google_font'),
       ];
@@ -99,7 +99,7 @@ final class PageTitleSection implements SettingsSectionInterface {
         "#type" => "select",
         "#title" => $this->t("Select the desired CSS text animation effects for the page title"),
         "#options" => $this->options->animatePageTitle(),
-        "#description" => $this->t("Animations are sorted by name (e.g. 'Aurora Wave', 'Dreamy Bloom'). The effects are also CSS classes for any HTML tag: <code>animate-site-</code> then the animation name, for example <code>animate-solo-aurora-wave</code>. <a target='_blank' rel='noopener' href='https://unitedstarsofamerica.com/node/190'>Live demo of all available animations</a>."),
+        "#description" => $this->t("Animations are sorted by name (e.g. 'Aurora Wave', 'Dreamy Bloom'). The effects are also CSS classes for any HTML tag: <code>animate-site-</code> then the animation name, for example <code>animate-solo-aurora-wave</code>. <a target='_blank' rel='noopener' href='https://solo.flashwebcenter.com/solo/features/css-text-animation-effects-examples'>Live demo of all available animations</a>."),
         "#default_value" => $settings->get('page_title.animation'),
       ];
 

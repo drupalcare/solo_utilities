@@ -803,7 +803,7 @@ final class ClassMigrator {
       $this->pcreErrors[] = preg_last_error_msg();
       return [];
     }
-    return $count < 1 ? [] : array_values($matches[1]);
+    return $count < 1 ? [] : $matches[1];
   }
 
   /**

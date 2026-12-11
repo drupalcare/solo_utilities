@@ -52,7 +52,7 @@ final class PagePreprocessor {
   /**
    * Fills the page template variables.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -91,7 +91,7 @@ final class PagePreprocessor {
   /**
    * Names the site in the shipped copyright and renders the formatted one.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -127,7 +127,7 @@ final class PagePreprocessor {
   /**
    * Attaches the libraries and settings the page template's features need.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -158,7 +158,7 @@ final class PagePreprocessor {
   /**
    * Adds the classes derived from size and order settings.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -188,7 +188,7 @@ final class PagePreprocessor {
   /**
    * Adds the logo and site name the sidebar menu's branding shows.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -209,7 +209,7 @@ final class PagePreprocessor {
   /**
    * Adds the layout class and region count of each region group.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -227,7 +227,7 @@ final class PagePreprocessor {
   /**
    * Hides the sidebars on login, register and password pages when asked.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -242,7 +242,7 @@ final class PagePreprocessor {
   /**
    * Passes the popup login's behavior to its script.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The page template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

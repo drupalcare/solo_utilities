@@ -62,7 +62,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Layout and Dimensions tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -197,7 +197,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Typography and Content tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -255,7 +255,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Block and Visibility tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -281,7 +281,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Comments tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -415,7 +415,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Custom Code tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -457,7 +457,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Interface Behavior tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -534,7 +534,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Accessibility tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -563,7 +563,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Preloader tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -896,7 +896,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Back to top tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
@@ -1014,7 +1014,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
   /**
    * Adds the Menu template assignment tab.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.

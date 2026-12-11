@@ -270,7 +270,7 @@ final class LibrariesFontsSection implements SettingsSectionInterface {
       "#parents" => ['typography', 'fonts', 'global'],
       "#type" => "select",
       "#title" => $this->t("Global site fonts"),
-      "#description"   => $this->t("The site font, applied to the whole website. Each of the 50 fonts has a CSS class you can apply to any HTML tag; Open Sans, for example, uses <code>open-sans</code>. <a target='_blank' rel='noopener' href='https://unitedstarsofamerica.com/node/192'>Live demo of all available fonts</a>."),
+      "#description"   => $this->t("The site font, applied to the whole website. Each of the 50 fonts has a CSS class you can apply to any HTML tag; Open Sans, for example, uses <code>open-sans</code>. <a target='_blank' rel='noopener' href='https://solo.flashwebcenter.com/solo/features/google-fonts-global-fonts-examples'>Live demo of all available fonts</a>."),
       "#options" => $this->options->globalFont(),
       "#default_value" => $settings->get('typography.fonts.global'),
     ];
@@ -287,7 +287,7 @@ final class LibrariesFontsSection implements SettingsSectionInterface {
       "#parents" => ['typography', 'fonts', 'heading'],
       "#type" => "select",
       "#title" => $this->t("Heading fonts"),
-      "#description"   => $this->t("The heading font, applied to h1, h2 and h3 only. Each of the 26 fonts has a CSS class you can apply to any h1, h2 or h3 tag; Open Sans, for example, uses <code>open-sans</code>. <a target='_blank' rel='noopener' href='https://unitedstarsofamerica.com/node/193'>Live demo of all available fonts</a>."),
+      "#description"   => $this->t("The heading font, applied to h1, h2 and h3 only. Each of the 26 fonts has a CSS class you can apply to any h1, h2 or h3 tag; Open Sans, for example, uses <code>open-sans</code>. <a target='_blank' rel='noopener' href='https://solo.flashwebcenter.com/solo/features/google-fonts-heading-fonts-examples'>Live demo of all available fonts</a>."),
       "#options" => $this->options->headingFont(),
       "#default_value" => $settings->get('typography.fonts.heading'),
     ];
@@ -304,7 +304,7 @@ final class LibrariesFontsSection implements SettingsSectionInterface {
       "#parents" => ['typography', 'fonts', 'special'],
       "#type" => "select",
       "#title" => $this->t("Special fonts"),
-      "#description"   => $this->t("Imported only: not applied to any HTML tag by default. Each of the 25 fonts has a CSS class you can apply to any HTML tag; Open Sans, for example, uses <code>open-sans</code>. <a target='_blank' rel='noopener' href='https://unitedstarsofamerica.com/node/191'>Live demo of all available fonts</a>."),
+      "#description"   => $this->t("Imported only: not applied to any HTML tag by default. Each of the 25 fonts has a CSS class you can apply to any HTML tag; Open Sans, for example, uses <code>open-sans</code>. <a target='_blank' rel='noopener' href='https://solo.flashwebcenter.com/solo/features/google-fonts-special-fonts-examples'>Live demo of all available fonts</a>."),
       "#options" => $this->options->specialFont(),
       "#default_value" => $settings->get('typography.fonts.special'),
     ];

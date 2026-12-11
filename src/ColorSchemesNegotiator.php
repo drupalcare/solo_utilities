@@ -7,7 +7,6 @@ namespace Drupal\solo_utilities;
 use Drupal\Component\Plugin\Exception\ContextException;
 use Drupal\Component\Plugin\Exception\MissingValueContextException;
 use Drupal\Core\Cache\CacheableMetadata;
-use Drupal\Core\Condition\ConditionInterface;
 use Drupal\Core\Config\Entity\ConfigEntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Plugin\Context\ContextHandlerInterface;
@@ -131,9 +130,6 @@ final class ColorSchemesNegotiator {
    */
   private function resolveConditions(array $conditions, string $conjunction): bool {
     foreach ($conditions as $condition) {
-      if (!$condition instanceof ConditionInterface) {
-        continue;
-      }
       // evaluate() ignores the negate flag; ConditionManager::execute() is
       // what normally applies it, so it is applied here.
       $result = $condition->evaluate();

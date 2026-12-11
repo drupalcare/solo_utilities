@@ -41,8 +41,8 @@ final class ColorSchemesSection implements SettingsSectionInterface {
       "#type" => "details",
       "#title" => $this->t("Predefined color schemes"),
       "#description" => $this->themeDetection->isDefault()
-        ? $this->t("<p>Apply color schemes based on site elements such as content types, taxonomies, user roles and specific URLs.</p><p class='solo-links'><a href='/admin/config/system/solo_utilities'>Manage Color Schemes Rules</a> <a target='_blank' rel='noopener' href='https://unitedstarsofamerica.com/color-schemes'>Demo site: examples of all color schemes</a></p>")
-        : $this->t("<p>Solo comes with 50 color schemes. Apply one to parts of your website such as content types, taxonomies, user roles and specific URLs. Requires the <a target='_blank' rel='noopener' href='https://www.drupal.org/project/solo_utilities'>Solo Utilities</a> module.</p><div class='solo-note solo-note--warning'><strong>Requires an active theme.</strong> Solo or one of its sub-themes must be part of the active theme hierarchy; installing them is not enough. Solo must be the default theme, or a parent, grandparent or any other ancestor of the current default theme.</div><p class='solo-links'><a target='_blank' rel='noopener' href='https://unitedstarsofamerica.com/color-schemes'>Demo site: examples of all color schemes</a></p>"),
+        ? $this->t("<p>Apply color schemes based on site elements such as content types, taxonomies, user roles and specific URLs.</p><p class='solo-links'><a href='/admin/config/system/solo_utilities'>Manage Color Schemes Rules</a> <a target='_blank' rel='noopener' href='https://solo.flashwebcenter.com/solo/color-schemes'>Demo site: examples of all color schemes</a></p>")
+        : $this->t("<p>Solo comes with 50 color schemes. Apply one to parts of your website such as content types, taxonomies, user roles and specific URLs. Requires the <a target='_blank' rel='noopener' href='https://www.drupal.org/project/solo_utilities'>Solo Utilities</a> module.</p><div class='solo-note solo-note--warning'><strong>Requires an active theme.</strong> Solo or one of its sub-themes must be part of the active theme hierarchy; installing them is not enough. Solo must be the default theme, or a parent, grandparent or any other ancestor of the current default theme.</div><p class='solo-links'><a target='_blank' rel='noopener' href='https://solo.flashwebcenter.com/solo/color-schemes'>Demo site: examples of all color schemes</a></p>"),
     ];
 
     // Create vertical tabs container.
@@ -120,7 +120,7 @@ final class ColorSchemesSection implements SettingsSectionInterface {
    *   The radios element, after core made one radio per option.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.
-   * @param array<string, mixed> $complete_form
+   * @param array<mixed> $complete_form
    *   The form.
    *
    * @return array<string, mixed>

@@ -21,7 +21,7 @@ interface SettingsSectionInterface {
   /**
    * Adds this section to the form.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The system_theme_settings form.
    * @param \Drupal\solo_utilities\Form\ThemeSettings\SettingsFormContext $context
    *   The edited theme, its settings and its occupied regions.

@@ -27,7 +27,7 @@ final class BlockBranding {
   /**
    * Fills the block template variables.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The block template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

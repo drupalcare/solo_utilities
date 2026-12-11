@@ -38,7 +38,7 @@ final class MenuTemplates {
   /**
    * Marks a menu chosen for arrow-key navigation.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The menu template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -56,7 +56,7 @@ final class MenuTemplates {
   /**
    * Adds the primary menu's opening, alignment, mega menu and branding.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The menu template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -103,7 +103,7 @@ final class MenuTemplates {
   /**
    * Adds the sidebar menu's hover or click class.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The menu template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -116,7 +116,7 @@ final class MenuTemplates {
   /**
    * Swaps the login link for the popup trigger, for anonymous users.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The menu template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -144,7 +144,7 @@ final class MenuTemplates {
   /**
    * Adds the tab link classes, active state, level and node route class.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The menu local task template variables.
    */
   public function preprocessLocalTask(array &$variables): void {

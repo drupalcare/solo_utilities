@@ -37,7 +37,7 @@ final class CommentPreprocessor {
   /**
    * Adds the display flags, dates, title id and reply count of a comment.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The comment template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.
@@ -99,7 +99,7 @@ final class CommentPreprocessor {
    *
    * Works for every comment field, as it goes by field type and not field name.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The field template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

@@ -51,7 +51,7 @@ final class AssetHooks {
   /**
    * Implements hook_page_attachments().
    *
-   * @param array<string, mixed> $attachments
+   * @param array<mixed> $attachments
    *   The page attachments.
    */
   #[Hook('page_attachments')]

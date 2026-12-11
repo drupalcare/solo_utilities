@@ -22,7 +22,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 /**
  * Moves stored Solo settings from their 1.x names to the new names.
  *
- * Rules, from the map document (planning/solo-config-map.md, sections 5 to 7):
+ * Rules:
  * an absent key stays absent and an empty one stays empty; a value that cannot
  * be cast stays under its old key; unknown keys stay where they are; the data
  * decides what is left to do, so no flag is stored and a second run changes
@@ -250,7 +250,7 @@ final class SettingsMigrator {
    *   The theme machine name.
    * @param bool $refresh_backup
    *   See migrateTheme().
-   * @param array<string, mixed> $report
+   * @param array<mixed> $report
    *   Filled with the report on success.
    *
    * @return bool

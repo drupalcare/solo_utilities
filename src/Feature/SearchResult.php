@@ -33,7 +33,7 @@ final class SearchResult {
   /**
    * Renders a result's teaser when teaser mode is on.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The search result template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

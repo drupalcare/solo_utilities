@@ -35,7 +35,7 @@ final class Breadcrumb {
   /**
    * Updates the breadcrumb variable.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The breadcrumb template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

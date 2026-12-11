@@ -89,7 +89,7 @@ final class SoloUpgradeRestoreForm extends ConfirmFormBase {
   /**
    * {@inheritdoc}
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   Its state.

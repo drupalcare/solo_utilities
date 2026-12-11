@@ -43,7 +43,7 @@ final class Preloader {
   /**
    * Fills preloader_show and preloader_config, and attaches what it needs.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The html template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

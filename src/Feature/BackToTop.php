@@ -40,7 +40,7 @@ final class BackToTop {
   /**
    * Fills back_to_top_show and back_to_top_config, and attaches the library.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The html template variables.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The active theme's settings.

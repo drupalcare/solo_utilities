@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\solo_utilities\Service;
 
-use Drupal\block\BlockInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\solo_utilities\Settings\SettingsReader;
 use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
@@ -95,10 +94,6 @@ final class BlockTitleVisibilityMigrator {
     $ids = $storage->getQuery()->accessCheck(FALSE)->execute();
 
     foreach ($storage->loadMultiple($ids) as $block) {
-      if (!$block instanceof BlockInterface) {
-        continue;
-      }
-
       $theme = $block->getTheme();
       if (!$this->detection->isInHierarchy($theme)) {
         continue;
@@ -144,10 +139,6 @@ final class BlockTitleVisibilityMigrator {
     $changed = 0;
 
     foreach ($storage->loadMultiple() as $block) {
-      if (!$block instanceof BlockInterface) {
-        continue;
-      }
-
       $settings = $block->get('settings');
       $legacy = array_intersect_key($settings, array_flip(self::BLOCK_TITLE_KEYS));
       if (!$legacy) {
@@ -186,10 +177,6 @@ final class BlockTitleVisibilityMigrator {
     $ids = $storage->getQuery()->accessCheck(FALSE)->execute();
 
     foreach ($storage->loadMultiple($ids) as $block) {
-      if (!$block instanceof BlockInterface) {
-        continue;
-      }
-
       $theme = $block->getTheme();
       if (!$this->detection->isInHierarchy($theme)) {
         continue;

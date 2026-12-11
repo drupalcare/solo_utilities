@@ -104,7 +104,7 @@ final class SettingsUpgradeHooks {
     // idempotent: on failure the re-opened post-updates repeat them safely.
     // The other post-updates have nothing to do on a new install: no role
     // holds a Color Schemes Rules permission and no rule exists before this
-    // module, and migrateAll() already normalised every choice setting.
+    // module, and migrateAll() already normalized every choice setting.
     try {
       $renamed = $this->steps->renameInlineCssClasses();
       $raised = $this->steps->raisePopupLoginZindex();
@@ -129,7 +129,7 @@ final class SettingsUpgradeHooks {
    * existing definition is changed: core throws if an alter adds one, so a
    * sub-theme with no schema stays without.
    *
-   * @param array<string, mixed> $definitions
+   * @param array<mixed> $definitions
    *   The config schema definitions, altered in place.
    */
   #[Hook('config_schema_info_alter')]

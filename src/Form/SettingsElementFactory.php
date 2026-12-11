@@ -73,7 +73,7 @@ final class SettingsElementFactory {
    * The groups only arrange the fields: each field's #parents is explicit, so
    * its stored value does not move.
    *
-   * @param array<string, mixed> $tab
+   * @param array<mixed> $tab
    *   The tab element.
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The edited theme's settings.
