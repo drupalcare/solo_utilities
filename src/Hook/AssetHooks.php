@@ -18,6 +18,19 @@ use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
  */
 final class AssetHooks {
 
+  /**
+   * Data of the runtime stylesheet in the solo/theme-css-dynamic library.
+   */
+  private const DYNAMIC_STYLESHEET = 'public://solo/css/solo-css-dynamic.css';
+
+  /**
+   * Its weight: CSS_THEME (200) plus 999, after every other Solo stylesheet.
+   *
+   * Set in hook_css_alter() and not in the library, where Drupal 11.5
+   * deprecates CSS weights; the alter runs after the library parser.
+   */
+  private const DYNAMIC_WEIGHT = 1199.0;
+
   public function __construct(
     private readonly ThemeLibraryRegistrar $registrar,
     private readonly AssetAttacher $attacher,
@@ -46,6 +59,9 @@ final class AssetHooks {
   #[Hook('css_alter')]
   public function cssAlter(array &$css): void {
     $this->registrar->moveAfterThemes($css);
+    if (isset($css[self::DYNAMIC_STYLESHEET])) {
+      $css[self::DYNAMIC_STYLESHEET]['weight'] = self::DYNAMIC_WEIGHT;
+    }
   }
 
   /**

@@ -23,6 +23,15 @@ use Drupal\Component\Serialization\Yaml;
  * "strip", and fonts, schemes and breakpoints derive the previous id from the
  * same slug, id or width. See the Python twin, scripts/solo_libraries.py.
  *
+ * No stylesheet carries a weight: Drupal 11.5 deprecates CSS weights in
+ * library definitions and ignores negative ones. Order comes from the CSS
+ * category, the library dependencies and the file order inside a library.
+ * Every base-category library with a layered stylesheet depends on
+ * solo/base-layers, so the @layer ladder is declared first. A data entry with
+ * a "weight" key is malformed.
+ *
+ * @see https://www.drupal.org/node/3467489
+ *
  * Pure: no services, no state. Malformed data is reported through the
  * $problems argument and skipped; nothing here throws, because it runs inside
  * library discovery and a throw would take down every page.
@@ -44,35 +53,35 @@ final class SoloLibraryDefinitions {
   private const ALIAS_MESSAGE = 'The %library_id% asset library is deprecated in solo 2.0.0. Use {use} instead.';
 
   /**
-   * Font category: stylesheet directory and CSS weight.
+   * Font category: stylesheet directory.
    *
-   * @var array<string, array{0: string, 1: int}>
+   * @var array<string, string>
    */
   private const FONT_CATEGORIES = [
-    'global' => ['global', -200],
-    'heading' => ['head', -150],
-    'special' => ['special', -100],
-    'site-name' => ['site-name', -50],
+    'global' => 'global',
+    'heading' => 'head',
+    'special' => 'special',
+    'site-name' => 'site-name',
   ];
 
   /**
-   * Weight of a predefined color scheme stylesheet.
+   * The library that declares the @layer ladder.
    */
-  private const SCHEME_WEIGHT = -9;
+  private const LADDER = 'solo/base-layers';
 
   /**
-   * Default CSS category and weight by directory, for a stylesheet entry.
+   * Default CSS category by directory, for a stylesheet entry.
    *
-   * A path outside these directories defaults to category base, no weight.
+   * A path outside these directories defaults to category base.
    *
-   * @var array<string, array{0: string, 1: int|null}>
+   * @var array<string, string>
    */
   private const CSS_DIRECTORIES = [
-    'css/base' => ['base', -200],
-    'css/layout' => ['layout', 200],
-    'css/components' => ['component', 0],
-    'css/theme' => ['theme', 200],
-    'css/debug' => ['theme', NULL],
+    'css/base' => 'base',
+    'css/layout' => 'layout',
+    'css/components' => 'component',
+    'css/theme' => 'theme',
+    'css/debug' => 'theme',
   ];
 
   /**
@@ -238,24 +247,26 @@ final class SoloLibraryDefinitions {
         $problems[] = sprintf('fonts/solo-fonts.json entry %s is malformed and was skipped.', $index);
         continue;
       }
-      [$directory, $weight] = self::FONT_CATEGORIES[$category];
+      $directory = self::FONT_CATEGORIES[$category];
       $stylesheet = sprintf('fonts/css/%s/solo-%s.css', $directory, $slug);
       $url = sprintf('https://fonts.googleapis.com/css2?family=%s&display=swap', $query);
       $libraries[self::fontLibrary($slug, FALSE)] = [
+        'dependencies' => [self::LADDER],
         'css' => [
           'base' => [
-            $url => ['type' => 'external', 'minified' => TRUE, 'weight' => $weight],
-            $stylesheet => ['weight' => $weight],
+            $url => ['type' => 'external', 'minified' => TRUE],
+            $stylesheet => [],
           ],
         ],
       ];
       $this->addAlias($aliases, 'solo-gfex-' . $slug, self::fontLibrary($slug, FALSE));
       if ($local) {
         $libraries[self::fontLibrary($slug, TRUE)] = [
+          'dependencies' => [self::LADDER],
           'css' => [
             'base' => [
-              sprintf('fonts/font-face/google-font-%s.css', $slug) => ['weight' => $weight],
-              $stylesheet => ['weight' => $weight],
+              sprintf('fonts/font-face/google-font-%s.css', $slug) => [],
+              $stylesheet => [],
             ],
           ],
         ];
@@ -301,7 +312,7 @@ final class SoloLibraryDefinitions {
       if ($dependencies) {
         $library['dependencies'] = $dependencies;
       }
-      $library['css'] = ['theme' => [$css => ['weight' => self::SCHEME_WEIGHT]]];
+      $library['css'] = ['theme' => [$css => []]];
       $libraries[self::schemeLibrary($id)] = $library;
       $this->addAlias($aliases, $id, self::schemeLibrary($id));
     }
@@ -336,10 +347,10 @@ final class SoloLibraryDefinitions {
       $libraries[self::breakpointLibrary('page', 'sb-' . $width)] = [
         'css' => [
           'layout' => [
-            sprintf('css/layout/solo-page-sb-%d.css', $width) => ['weight' => -100],
+            sprintf('css/layout/solo-page-sb-%d.css', $width) => [],
           ],
           'theme' => [
-            sprintf('css/breakpoints/solo-page-sb-%d.css', $width) => ['weight' => 200],
+            sprintf('css/breakpoints/solo-page-sb-%d.css', $width) => [],
           ],
         ],
       ];
@@ -347,7 +358,7 @@ final class SoloLibraryDefinitions {
       $libraries[self::breakpointLibrary('menu', 'mn-' . $width)] = [
         'css' => [
           'theme' => [
-            sprintf('css/breakpoints/solo-menu-mn-%d.css', $width) => ['weight' => 200],
+            sprintf('css/breakpoints/solo-menu-mn-%d.css', $width) => [],
           ],
         ],
       ];
@@ -514,7 +525,7 @@ final class SoloLibraryDefinitions {
    * Builds the css section of a library from its file entries.
    *
    * @param mixed $entries
-   *   A list of paths or {path, category?, weight?, ...options} objects.
+   *   A list of paths or {path, category?, ...options} objects.
    *
    * @return array<string, array<string, array<string, mixed>>>|null
    *   Files grouped by category in order of first use, or NULL when malformed.
@@ -561,9 +572,8 @@ final class SoloLibraryDefinitions {
   /**
    * Resolves one file entry to its path, category and options.
    *
-   * A stylesheet gets its category and weight from its directory
-   * (CSS_DIRECTORIES) unless the entry overrides them; "weight": null means no
-   * weight at all.
+   * A stylesheet gets its category from its directory (CSS_DIRECTORIES) unless
+   * the entry overrides it. A "weight" key makes the entry malformed.
    *
    * @param mixed $entry
    *   A path string or an object with "path" and optional overrides.
@@ -579,14 +589,14 @@ final class SoloLibraryDefinitions {
     if (!is_string($path) || !$this->isAssetPath($path)) {
       return NULL;
     }
-    $allowed = ['path', 'weight', 'type', 'minified', 'preprocess', 'attributes'];
+    $allowed = ['path', 'type', 'minified', 'preprocess', 'attributes'];
     if ($css) {
       $allowed[] = 'category';
     }
     if (array_diff(array_keys($entry), $allowed)) {
       return NULL;
     }
-    [$category, $weight] = $css ? (self::CSS_DIRECTORIES[dirname($path)] ?? ['base', NULL]) : ['', NULL];
+    $category = $css ? (self::CSS_DIRECTORIES[dirname($path)] ?? 'base') : '';
     if (isset($entry['category'])) {
       if (!is_string($entry['category']) || !in_array($entry['category'], self::CSS_CATEGORIES, TRUE)) {
         return NULL;
@@ -594,13 +604,9 @@ final class SoloLibraryDefinitions {
       $category = $entry['category'];
     }
     $options = [];
-    if (!array_key_exists('weight', $entry) && $weight !== NULL) {
-      $options['weight'] = $weight;
-    }
     foreach ($entry as $key => $value) {
       $valid = match ($key) {
         'path', 'category' => NULL,
-        'weight' => $value === NULL || is_int($value),
         'type' => in_array($value, ['external', 'file'], TRUE),
         'minified', 'preprocess' => is_bool($value),
         // Values are flags (TRUE) or plain strings such as an external file's
@@ -613,7 +619,7 @@ final class SoloLibraryDefinitions {
       if ($valid === FALSE) {
         return NULL;
       }
-      if ($valid === NULL || ($key === 'weight' && $value === NULL)) {
+      if ($valid === NULL) {
         continue;
       }
       $options[$key] = $value;
@@ -652,16 +658,15 @@ final class SoloLibraryDefinitions {
       $id = is_array($rule) ? ($rule['id'] ?? NULL) : NULL;
       $pattern = is_array($rule) ? ($rule['pattern'] ?? NULL) : NULL;
       $category = is_array($rule) ? ($rule['category'] ?? NULL) : NULL;
-      $weight = is_array($rule) ? ($rule['weight'] ?? NULL) : NULL;
       $prefix = is_array($rule) ? ($rule['prefix'] ?? '') : NULL;
       $strip = is_array($rule) ? ($rule['strip'] ?? '') : NULL;
       $first = is_array($rule) ? ($rule['first'] ?? []) : NULL;
       $meta = is_array($rule) && isset($rule['meta']) ? $this->meta($rule['meta']) : [];
       if (!is_string($pattern) || !preg_match('#^css/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_*.-]+)*$#', $pattern) || str_contains($pattern, '..')
         || !is_string($category) || !in_array($category, self::CSS_CATEGORIES, TRUE)
-        || !is_int($weight)
+        || array_key_exists('weight', $rule)
         || ($id !== NULL && (!is_string($id) || !$this->isLibraryId($id)))
-        || !is_array($first) || ($first && array_is_list($first)) || array_filter($first, static fn ($w): bool => !is_int($w))
+        || !is_array($first) || !array_is_list($first) || array_filter($first, static fn ($p): bool => !is_string($p))
         || !is_string($prefix) || ($prefix !== '' && !preg_match('/^[a-z0-9-]+$/', $prefix))
         || !is_string($strip) || ($strip !== '' && !preg_match('/^[a-z0-9-]+$/', $strip))
         || $meta === NULL) {
@@ -687,13 +692,13 @@ final class SoloLibraryDefinitions {
             $problems[] = sprintf('%s is not a valid library name and was skipped.', $path);
             continue;
           }
-          $libraries[$new] = ['css' => [$category => [$path => ['weight' => $weight]]]];
+          $libraries[$new] = ['css' => [$category => [$path => []]]];
           $this->addAlias($aliases, $name, $new);
         }
         continue;
       }
       $ordered = [];
-      foreach (array_keys($first) as $path) {
+      foreach ($first as $path) {
         if (in_array($path, $paths, TRUE)) {
           $ordered[] = $path;
         }
@@ -704,7 +709,7 @@ final class SoloLibraryDefinitions {
       $ordered = array_merge($ordered, array_diff($paths, $ordered));
       $css = [];
       foreach ($ordered as $path) {
-        $css[$path] = ['weight' => $first[$path] ?? $weight];
+        $css[$path] = [];
       }
       $libraries[$id] = $meta + ['css' => [$category => $css]];
     }

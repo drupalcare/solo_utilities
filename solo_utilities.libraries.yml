@@ -1,7 +1,7 @@
 settings-form-extras:
   css:
     theme:
-      css/admin/solo-settings-extras.css: { weight: 210 }
+      css/admin/solo-settings-extras.css: { }
   js:
     js/solo-settings-search.js: {}
   dependencies:

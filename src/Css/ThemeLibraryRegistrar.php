@@ -38,23 +38,6 @@ final class ThemeLibraryRegistrar {
    */
   public const GROUP = 200;
 
-  /**
-   * Region colors and back to top load after every theme stylesheet.
-   *
-   * The `style` attributes they replace outranked every stylesheet.
-   */
-  private const SETTINGS_WEIGHT = 1000;
-
-  /**
-   * Typed CSS loads last of all: the site owner has the last word.
-   */
-  private const CUSTOM_WEIGHT = 1001;
-
-  /**
-   * The typed CSS box loads after the typed file: it was the last word before.
-   */
-  private const INLINE_WEIGHT = 1002;
-
   public function __construct(
     private readonly ThemeCssBuilder $builder,
     private readonly ThemeAssetFiles $files,
@@ -106,6 +89,12 @@ final class ThemeLibraryRegistrar {
    * Typed CSS has its own file so that an unclosed brace in it cannot swallow
    * the generated rules in the same file, and its `@import` stays first.
    *
+   * Order is the insertion order of this array, with no weights (custom CSS
+   * weights are deprecated in drupal:11.5.0): the files share one library,
+   * one category and one group, so core keeps them in this order. Region
+   * colors and back to top first; typed CSS next, so the site owner has the
+   * last word; the typed CSS box last, as before.
+   *
    * @param string $theme
    *   The theme machine name.
    * @param \Drupal\solo_utilities\Css\GeneratedAssets $assets
@@ -118,15 +107,15 @@ final class ThemeLibraryRegistrar {
     $css = [];
     if ($assets->settingsCss !== '') {
       $uri = $this->files->settingsCssUri($theme, $assets->settingsCss);
-      $css[$uri] = ['weight' => self::SETTINGS_WEIGHT, 'minified' => TRUE];
+      $css[$uri] = ['minified' => TRUE];
     }
     if ($assets->customCss !== '') {
       $uri = $this->files->customCssUri($theme, $assets->customCss);
-      $css[$uri] = ['weight' => self::CUSTOM_WEIGHT, 'minified' => TRUE];
+      $css[$uri] = ['minified' => TRUE];
     }
     if ($assets->inlineCss !== '') {
       $uri = $this->files->inlineCssUri($theme, $assets->inlineCss);
-      $css[$uri] = ['weight' => self::INLINE_WEIGHT, 'minified' => TRUE];
+      $css[$uri] = ['minified' => TRUE];
     }
     return $css;
   }
@@ -136,7 +125,7 @@ final class ThemeLibraryRegistrar {
    *
    * The parser sets every module stylesheet's group unconditionally, so the
    * group can only be set once the page's CSS is collected, before core sorts
-   * it. The weights from stylesheets() still order the files inside the group.
+   * it. Inside the group the files keep the order stylesheets() lists them in.
    *
    * @param array<string, array<string, mixed>> $css
    *   The page's CSS assets keyed by data, as hook_css_alter() passes them.
