@@ -6,6 +6,7 @@ namespace Drupal\solo_utilities\Form;
 
 use Drupal\Core\Form\ConfirmFormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\solo_utilities\Upgrade\UpgradeOverview;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -41,21 +42,21 @@ final class SoloUpgradeConfirmForm extends ConfirmFormBase {
   /**
    * {@inheritdoc}
    */
-  public function getQuestion() {
+  public function getQuestion(): TranslatableMarkup {
     return $this->t('Move the Solo settings to the new names?');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getDescription() {
+  public function getDescription(): TranslatableMarkup {
     return $this->t('This runs for Solo and every sub-theme. Each theme keeps its setting values under the new names, and the earlier settings are copied to the database first. To go back, restore them from the upgrade page before you roll back the code. Sub-theme code is not changed.');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getConfirmText() {
+  public function getConfirmText(): TranslatableMarkup {
     return $this->t('Move settings');
   }
 

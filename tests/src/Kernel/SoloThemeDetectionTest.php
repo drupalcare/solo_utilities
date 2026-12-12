@@ -10,6 +10,7 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\solo_utilities\Hook\PreprocessHooks;
+use Drupal\solo_utilities\Service\NodeWidthForm;
 use Drupal\solo_utilities\Theme\SoloThemeDetection;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -207,7 +208,7 @@ class SoloThemeDetectionTest extends KernelTestBase {
 
     $form = $this->alterNodeForm();
     $this->assertArrayHasKey('custom_node_width', $form, 'The width field is on the node form under the admin theme.');
-    $this->assertSame(['solo_utilities__node_form_submit'], $form['#submit']);
+    $this->assertSame([NodeWidthForm::class . '::submit'], $form['#submit']);
 
     // Control: the same setup with a non-Solo default has no field.
     $this->setDefaultTheme('stark');

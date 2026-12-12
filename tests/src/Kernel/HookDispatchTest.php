@@ -68,8 +68,11 @@ class HookDispatchTest extends KernelTestBase {
     foreach ($hooks as $hook) {
       $this->assertNotContains('solo_utilities_' . $hook, $defined, $hook);
     }
-    // Control: the node form submit callback cached forms still name.
-    $this->assertContains('solo_utilities__node_form_submit', $defined);
+    // Control: the same hooks are registered through the src/Hook classes, so
+    // an empty result above is not a failed lookup.
+    $this->assertTrue($this->container->get('module_handler')->hasImplementations('node_presave', 'solo_utilities'));
+    // No solo_utilities.module file remains to be flagged as unconverted.
+    $this->assertFileDoesNotExist(dirname(__DIR__, 3) . '/solo_utilities.module');
   }
 
 }

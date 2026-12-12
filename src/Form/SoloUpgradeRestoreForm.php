@@ -6,6 +6,7 @@ namespace Drupal\solo_utilities\Form;
 
 use Drupal\Core\Form\ConfirmFormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\solo_utilities\Upgrade\SettingsMigrator;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -38,21 +39,21 @@ final class SoloUpgradeRestoreForm extends ConfirmFormBase {
   /**
    * {@inheritdoc}
    */
-  public function getQuestion() {
+  public function getQuestion(): TranslatableMarkup {
     return $this->t('Restore the earlier Solo settings?');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getDescription() {
+  public function getDescription(): TranslatableMarkup {
     return $this->t('Each theme with saved settings gets its earlier settings back, under the old names. Any settings saved since the migration are discarded. Solo 2 does not read the old names, so the site uses default settings until you either roll the code back to Solo 1 or move the settings to the new names again from the upgrade page. A configuration export that already has the new names is not changed. This cannot be undone.');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getConfirmText() {
+  public function getConfirmText(): TranslatableMarkup {
     return $this->t('Restore settings');
   }
 

@@ -141,7 +141,7 @@ class BlockTitleThirdPartySettingsTest extends KernelTestBase {
       ],
     ]);
 
-    _solo_utilities_block_form_entity_builder('block', $block, $form, $form_state);
+    $this->container->get('class_resolver')->getInstanceFromDefinition(BlockTitleSettings::class)->buildEntity('block', $block, $form, $form_state);
     $block->save();
 
     $block = Block::load('form');

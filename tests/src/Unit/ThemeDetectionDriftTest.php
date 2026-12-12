@@ -42,9 +42,8 @@ class ThemeDetectionDriftTest extends TestCase {
         $files[substr($file->getPathname(), strlen($root) + 1)] = (string) file_get_contents($file->getPathname());
       }
     }
-    foreach (['solo_utilities.module', 'solo_utilities.install'] as $name) {
-      $files[$name] = (string) file_get_contents($root . '/' . $name);
-    }
+    // The module ships no .module file; every hook is a src/Hook class.
+    $files['solo_utilities.install'] = (string) file_get_contents($root . '/solo_utilities.install');
     return $files;
   }
 

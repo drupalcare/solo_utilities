@@ -121,9 +121,8 @@ class ArchitectureScanTest extends TestCase {
     $this->assertFileExists($root . '/modules/solo_utilities_compat/solo_utilities_compat.info.yml');
     $this->assertCount(1, glob($root . '/*.services.yml') ?: [], 'Exactly one services file.');
     $this->assertSame([], glob($root . '/*/*.info.yml') ?: [], 'A nested info file means a sub-module.');
-    foreach (['solo_utilities.module', 'solo_utilities.install'] as $name) {
-      $this->assertStringNotContainsString('LegacyHook', (string) file_get_contents($root . '/' . $name), $name);
-    }
+    $this->assertFileDoesNotExist($root . '/solo_utilities.module', 'Every hook and callback lives in a class.');
+    $this->assertStringNotContainsString('LegacyHook', (string) file_get_contents($root . '/solo_utilities.install'), 'solo_utilities.install');
     foreach ($this->phpFiles($root, 'src') as $path => $code) {
       $this->assertStringNotContainsString('LegacyHook', $code, $path);
     }

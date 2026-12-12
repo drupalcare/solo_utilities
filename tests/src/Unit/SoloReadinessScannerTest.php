@@ -129,12 +129,12 @@ class SoloReadinessScannerTest extends TestCase {
     $module_list = $this->createMock(ExtensionList::class);
     $module_list->method('getPath')->with('solo_utilities')->willReturn('solo_utilities');
     return new SoloReadinessScanner(
-      $this->createMock(SoloThemeDetectionInterface::class),
-      $this->createMock(ExtensionList::class),
-      $this->createMock(ModuleHandlerInterface::class),
+      $this->createStub(SoloThemeDetectionInterface::class),
+      $this->createStub(ExtensionList::class),
+      $this->createStub(ModuleHandlerInterface::class),
       $this->root,
-      new SettingsMap($this->createMock(CacheBackendInterface::class)),
-      $this->createMock(ConfigFactoryInterface::class),
+      new SettingsMap($this->createStub(CacheBackendInterface::class)),
+      $this->createStub(ConfigFactoryInterface::class),
       $module_list,
     );
   }

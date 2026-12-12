@@ -41,11 +41,12 @@ class HookClassResolutionTest extends TestCase {
   /**
    * The number of classResolver() wrappers in the .module.
    *
-   * The two callbacks cached forms store by name: the node form submit handler
-   * and the block form entity builder. The other helpers moved to hook classes
-   * and to solo_utilities_compat.
+   * None: the module ships no .module file. The node form submit handler and
+   * the block form entity builder are 'Class::method' callables core resolves
+   * through the class resolver; the other helpers live in hook classes and in
+   * solo_utilities_compat. testNoProceduralModuleFile() keeps the zero honest.
    */
-  private const EXPECTED_WRAPPERS = 2;
+  private const EXPECTED_WRAPPERS = 0;
 
   /**
    * Procedural module files: the .module and any .inc in the module root.
@@ -115,6 +116,13 @@ class HookClassResolutionTest extends TestCase {
     // A scan that matches nothing proves nothing: a moved file or a broken
     // pattern must go red rather than pass on an empty result.
     $this->assertSame(self::EXPECTED_WRAPPERS, $resolved, sprintf('Found %d classResolver() wrappers; expected %d.', $resolved, self::EXPECTED_WRAPPERS));
+  }
+
+  /**
+   * The scan above passes on zero files only because none should exist.
+   */
+  public function testNoProceduralModuleFile(): void {
+    $this->assertSame([], $this->proceduralFiles(), 'A .module or .inc file in the module root needs its wrappers counted above.');
   }
 
 }

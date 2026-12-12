@@ -15,6 +15,7 @@ use Drupal\node\NodeInterface;
 use Drupal\solo_utilities\Feature\BlockBranding;
 use Drupal\solo_utilities\Feature\FormDecorator;
 use Drupal\solo_utilities\Service\BlockTitleSettings;
+use Drupal\solo_utilities\Service\NodeWidthForm;
 use Drupal\solo_utilities\Settings\SettingsReader;
 use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -168,7 +169,8 @@ final class SiteFeatureHooks {
             '#weight' => 999,
           ];
           // Add a custom submit handler to ensure the width gets correctly.
-          $form['#submit'][] = 'solo_utilities__node_form_submit';
+          // Core resolves 'Class::method' through the class resolver (11.3+).
+          $form['#submit'][] = NodeWidthForm::class . '::submit';
         }
       }
     }
@@ -346,7 +348,7 @@ final class SiteFeatureHooks {
     }
     $form['settings'] = $new_settings;
     // Attach entity builder.
-    $form['#entity_builders'][] = '_solo_utilities_block_form_entity_builder';
+    $form['#entity_builders'][] = BlockTitleSettings::class . '::buildEntity';
   }
 
   /**
