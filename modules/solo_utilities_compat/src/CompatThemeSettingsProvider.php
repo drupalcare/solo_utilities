@@ -61,7 +61,11 @@ final class CompatThemeSettingsProvider extends ThemeSettingsProvider {
 
       case 'fan_out_layouts':
         $value = $this->layouts($theme);
-        return $suffix === NULL ? $value : NestedArray::getValue($value ?? [], explode('.', $suffix));
+        if ($suffix === NULL) {
+          return $value;
+        }
+        $layouts = $value ?? [];
+        return NestedArray::getValue($layouts, explode('.', $suffix));
 
       default:
         $path = (string) $row['new'] . ($suffix === NULL ? '' : '.' . $suffix);

@@ -15,6 +15,9 @@ use Drupal\solo_utilities\Upgrade\SettingsMigrator;
 
 /**
  * Moves Solo theme settings to their new names, one theme per pass.
+ *
+ * @param array<string, mixed> $sandbox
+ *   The batch sandbox core keeps between passes.
  */
 function solo_utilities_post_update_migrate_theme_settings(array &$sandbox): string {
   // Core records a post-update as done only when it returns, and aborts the

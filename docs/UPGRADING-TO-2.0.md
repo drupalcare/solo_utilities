@@ -45,7 +45,7 @@ Solo Utilities Compatibility (`solo_utilities_compat`) keeps custom code working
 
 - Five Solo Utilities 1.x helper functions were removed. The compatibility module provides them again. The preflight lists any call.
 - A hook class that was fetched by its service id, `Drupal\solo_utilities\Hook\SoloUtilitiesHooks`, no longer exists. Only custom code that fetched it by that id is affected.
-- The JavaScript behaviour `ColorSchemesRules` is removed. This affects only custom JavaScript that called it.
+- The JavaScript behavior `ColorSchemesRules` is removed. This affects only custom JavaScript that called it.
 - `ColorSchemesNegotiator::evaluateRules()` is kept, so code written for Solo Utilities 1 keeps working, and returns the same scheme as `::negotiate()`. New code should call `::negotiate()` and apply its cacheability to the render array (`ColorSchemesNegotiator.php:115`).
 
 ## Getting help

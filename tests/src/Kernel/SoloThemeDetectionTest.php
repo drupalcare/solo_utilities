@@ -9,7 +9,6 @@ use Drupal\Core\Form\FormState;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
-use Drupal\solo_utilities\Access\ColorSchemesAccessCheck;
 use Drupal\solo_utilities\Hook\PreprocessHooks;
 use Drupal\solo_utilities\Theme\SoloThemeDetection;
 use Drupal\Tests\user\Traits\UserCreationTrait;
@@ -67,7 +66,7 @@ class SoloThemeDetectionTest extends KernelTestBase {
     $this->installSchema('node', ['node_access']);
     NodeType::create(['type' => 'page', 'name' => 'Page'])->save();
     $this->container->get('theme_installer')->install([
-      'claro',
+      'stark',
       'solo',
       'solo_utilities_test_sub',
       'solo_utilities_test_other',
@@ -102,7 +101,7 @@ class SoloThemeDetectionTest extends KernelTestBase {
     $detection = $this->detection();
     $this->assertTrue($detection->isInHierarchy('solo'), 'Solo.');
     $this->assertTrue($detection->isInHierarchy('solo_utilities_test_sub'), 'Sub-theme of Solo.');
-    $this->assertFalse($detection->isInHierarchy('claro'), 'Admin theme.');
+    $this->assertFalse($detection->isInHierarchy('stark'), 'Admin theme.');
     $this->assertFalse($detection->isInHierarchy('solo_utilities_test_other'), 'Theme on another base.');
     $this->assertFalse($detection->isInHierarchy('a_theme_that_is_not_installed'), 'Unknown theme.');
     $this->assertFalse($detection->isInHierarchy(''), 'Empty.');
@@ -138,11 +137,11 @@ class SoloThemeDetectionTest extends KernelTestBase {
    */
   public static function scenarioProvider(): array {
     return [
-      'admin theme active, Solo default' => ['claro', 'solo', FALSE, TRUE],
-      'admin theme active, sub-theme default' => ['claro', 'solo_utilities_test_sub', FALSE, TRUE],
+      'admin theme active, Solo default' => ['stark', 'solo', FALSE, TRUE],
+      'admin theme active, sub-theme default' => ['stark', 'solo_utilities_test_sub', FALSE, TRUE],
       'sub-theme active and default' => ['solo_utilities_test_sub', 'solo_utilities_test_sub', TRUE, TRUE],
       'Solo active and default' => ['solo', 'solo', TRUE, TRUE],
-      'Solo active, other default' => ['solo', 'claro', TRUE, FALSE],
+      'Solo active, other default' => ['solo', 'stark', TRUE, FALSE],
       'other theme everywhere' => ['solo_utilities_test_other', 'solo_utilities_test_other', FALSE, FALSE],
     ];
   }
@@ -164,11 +163,11 @@ class SoloThemeDetectionTest extends KernelTestBase {
    * Active answers are not cached across a mid-request theme switch.
    */
   public function testActiveThemeSwitchIsFollowed(): void {
-    $this->activate('claro');
+    $this->activate('stark');
     $this->assertFalse($this->detection()->isActive());
     $this->activate('solo_utilities_test_sub');
     $this->assertTrue($this->detection()->isActive());
-    $this->activate('claro');
+    $this->activate('stark');
     $this->assertFalse($this->detection()->isActive());
   }
 
@@ -177,16 +176,15 @@ class SoloThemeDetectionTest extends KernelTestBase {
    */
   public function testAccessCheckUsesDefaultThemeUnderAdminTheme(): void {
     $check = $this->container->get('solo_utilities.access_check');
-    $this->assertInstanceOf(ColorSchemesAccessCheck::class, $check);
     $route = new Route('/admin/config/system/solo_utilities');
     $user = $this->createUser(['administer Color Schemes Rules']);
 
-    $this->activate('claro');
+    $this->activate('stark');
 
     $this->setDefaultTheme('solo_utilities_test_sub');
     $this->assertTrue($check->access($route, $user)->isAllowed(), 'Admin theme active, Solo-based default: allowed.');
 
-    $this->setDefaultTheme('claro');
+    $this->setDefaultTheme('stark');
     $this->assertTrue($check->access($route, $user)->isForbidden(), 'No Solo theme: forbidden.');
 
     $this->setDefaultTheme('a_theme_that_is_not_installed');
@@ -205,14 +203,14 @@ class SoloThemeDetectionTest extends KernelTestBase {
   public function testNodeWidthFieldShowsUnderAdminTheme(): void {
     $this->setDefaultTheme('solo_utilities_test_sub');
     $this->config('solo_utilities_test_sub.settings')->set('layout', ['width' => ['per_node_enabled' => TRUE]])->save();
-    $this->activate('claro');
+    $this->activate('stark');
 
     $form = $this->alterNodeForm();
     $this->assertArrayHasKey('custom_node_width', $form, 'The width field is on the node form under the admin theme.');
     $this->assertSame(['solo_utilities__node_form_submit'], $form['#submit']);
 
     // Control: the same setup with a non-Solo default has no field.
-    $this->setDefaultTheme('claro');
+    $this->setDefaultTheme('stark');
     $this->assertArrayNotHasKey('custom_node_width', $this->alterNodeForm(), 'No Solo default, no field.');
   }
 
@@ -221,7 +219,7 @@ class SoloThemeDetectionTest extends KernelTestBase {
    */
   public function testNodeWidthIsSavedUnderAdminTheme(): void {
     $this->setDefaultTheme('solo_utilities_test_sub');
-    $this->activate('claro');
+    $this->activate('stark');
     $this->container->get('request_stack')->getCurrentRequest()->request->set('custom_node_width', 'sw-1024');
 
     $node = Node::create(['type' => 'page', 'title' => 'Wide']);

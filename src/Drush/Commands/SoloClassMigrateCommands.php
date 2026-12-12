@@ -220,9 +220,9 @@ final class SoloClassMigrateCommands extends DrushCommands {
       }
       catch (\RuntimeException $e) {
         $this->logger()->error($e->getMessage() . ' ' . dt('Nothing was changed.'));
-        if ($reportHandle !== NULL) {
-          fclose($reportHandle);
-        }
+        // A rollback log is only requested together with a report, so the
+        // report is open here.
+        fclose($reportHandle);
         return 1;
       }
     }
@@ -309,6 +309,7 @@ final class SoloClassMigrateCommands extends DrushCommands {
     $writeYml = !empty($options['yml']);
     $scan['readonly'] = [];
     $scan['owner'] = [];
+    // cspell:ignore euid
     $euid = function_exists('posix_geteuid') ? posix_geteuid() : NULL;
     foreach ($scan['files'] as $path) {
       $real = realpath($path);
@@ -424,7 +425,7 @@ final class SoloClassMigrateCommands extends DrushCommands {
       '@skipped' => count($scan['symlinks']) + count($scan['hardlinks']) + count($scan['readonly']) + count($scan['owner']),
     ]));
 
-    if ($reportHandle !== NULL && $reportFile !== NULL) {
+    if ($reportHandle !== NULL) {
       $body = implode("\n", $report) . "\n";
       $written = fwrite($reportHandle, $body);
       fclose($reportHandle);

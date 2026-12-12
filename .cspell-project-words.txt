@@ -44,3 +44,6 @@ drupalsettings
 flashwebcenter
 nlink
 zindex
+offences
+docblocks
+ONLYDIR

@@ -1,6 +1,6 @@
 /* The Solo Utilities header band: logo, name and purpose, as on the other product
-   settings pages. Colours follow the admin theme; the rule under the band is
-   the Solo Utilities palette colour. */
+   settings pages. Colors follow the admin theme; the rule under the band is
+   the Solo Utilities palette color. */
 .solo-utilities-overview__band {
   display: flex;
   align-items: center;
