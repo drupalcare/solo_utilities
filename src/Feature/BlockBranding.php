@@ -39,6 +39,14 @@ final class BlockBranding {
       $cache->addCacheContexts([RequestContext::CACHE_CONTEXT_ROUTE]);
     }
 
+    if (($variables['base_plugin_id'] ?? NULL) === 'system_branding_block' && is_string($variables['site_logo'] ?? NULL)) {
+      // The logo file's real size, so the <img> reserves its space. The URL
+      // comes from the theme settings already added as a dependency above.
+      $size = $this->logoSize($variables['site_logo']);
+      $variables['logo_width'] = $size['width'] ?? NULL;
+      $variables['logo_height'] = $size['height'] ?? NULL;
+    }
+
     // A block placed by Layout Builder has no id; an id can also be an array.
     $id = $variables['elements']['#id'] ?? NULL;
     $block = is_string($id) && $id !== '' ? $this->entityTypeManager->getStorage('block')->load($id) : NULL;
@@ -51,6 +59,53 @@ final class BlockBranding {
       $cache->addCacheTags(['config:system.theme']);
     }
     $cache->applyTo($variables);
+  }
+
+  /**
+   * Reads the intrinsic size of a local logo file from its URL.
+   *
+   * A raster file is read with getimagesize(); an SVG from the width/height
+   * or viewBox of its root element (regex only, no XML parser). Only a file
+   * inside the Drupal root is read.
+   *
+   * @param string $url
+   *   A root-relative URL such as `/sites/default/files/logo.png`.
+   *
+   * @return array{width: int, height: int}|null
+   *   The size in pixels, or NULL when it cannot be read (the markup then
+   *   carries no size attributes, as before).
+   */
+  public function logoSize(string $url): ?array {
+    if (!defined('DRUPAL_ROOT') || parse_url($url, PHP_URL_HOST) !== NULL) {
+      return NULL;
+    }
+    $path = parse_url($url, PHP_URL_PATH);
+    $root = realpath(DRUPAL_ROOT);
+    if (!is_string($path) || !str_starts_with($path, '/') || $root === FALSE) {
+      return NULL;
+    }
+    $file = realpath($root . rawurldecode($path));
+    if ($file === FALSE || !str_starts_with($file, $root . '/') || !is_file($file)) {
+      return NULL;
+    }
+    if (strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'svg') {
+      $head = (string) file_get_contents($file, FALSE, NULL, 0, 8192);
+      if (!preg_match('/<svg\b[^>]*>/is', $head, $tag)) {
+        return NULL;
+      }
+      $width = preg_match('/\swidth\s*=\s*["\']\s*([0-9.]+)(?:px)?\s*["\']/i', $tag[0], $w) ? (float) $w[1] : 0.0;
+      $height = preg_match('/\sheight\s*=\s*["\']\s*([0-9.]+)(?:px)?\s*["\']/i', $tag[0], $h) ? (float) $h[1] : 0.0;
+      if (($width <= 0 || $height <= 0) && preg_match('/\sviewBox\s*=\s*["\']\s*-?[0-9.]+[\s,]+-?[0-9.]+[\s,]+([0-9.]+)[\s,]+([0-9.]+)\s*["\']/i', $tag[0], $v)) {
+        [$width, $height] = [(float) $v[1], (float) $v[2]];
+      }
+    }
+    else {
+      $info = @getimagesize($file);
+      [$width, $height] = $info === FALSE ? [0.0, 0.0] : [(float) $info[0], (float) $info[1]];
+    }
+    $width = (int) round($width);
+    $height = (int) round($height);
+    return $width > 0 && $height > 0 ? ['width' => $width, 'height' => $height] : NULL;
   }
 
   /**

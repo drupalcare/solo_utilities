@@ -92,6 +92,9 @@ final class MenuTemplates {
     if ($settings->bool('menus.primary.branding')) {
       $variables['primary_menu_branding'] = 'solo-menu--has-branding';
       $variables['site_logo'] = $settings->get('logo.url');
+      $logo_size = is_string($variables['site_logo']) ? $this->blockBranding->logoSize($variables['site_logo']) : NULL;
+      $variables['logo_width'] = $logo_size['width'] ?? NULL;
+      $variables['logo_height'] = $logo_size['height'] ?? NULL;
       $variables['logo_default'] = $this->blockBranding->logoDefault($settings);
       $variables['site_name'] = $this->settingsReader->siteName();
       $variables['logo_alt'] = $settings->get('header.logo_alt') ?: 'Home';
