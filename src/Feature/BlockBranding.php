@@ -84,7 +84,18 @@ final class BlockBranding {
     if (!is_string($path) || !str_starts_with($path, '/') || $root === FALSE) {
       return NULL;
     }
-    $file = realpath($root . rawurldecode($path));
+    // A site in a subdirectory serves /sub/sites/...; the file is at
+    // DRUPAL_ROOT/sites/....
+    $base = function_exists('base_path') ? base_path() : '/';
+    if ($base !== '/' && str_starts_with($path, $base)) {
+      $path = '/' . substr($path, strlen($base));
+    }
+    $path = rawurldecode($path);
+    // realpath() throws on a NUL byte; such a path is never a real logo.
+    if (str_contains($path, "\0")) {
+      return NULL;
+    }
+    $file = realpath($root . $path);
     if ($file === FALSE || !str_starts_with($file, $root . '/') || !is_file($file)) {
       return NULL;
     }
@@ -102,6 +113,10 @@ final class BlockBranding {
     else {
       $info = @getimagesize($file);
       [$width, $height] = $info === FALSE ? [0.0, 0.0] : [(float) $info[0], (float) $info[1]];
+    }
+    // An absurd SVG width or height (INF) cannot become an int; no size.
+    if (!is_finite($width) || !is_finite($height) || $width > 100000 || $height > 100000) {
+      return NULL;
     }
     $width = (int) round($width);
     $height = (int) round($height);
