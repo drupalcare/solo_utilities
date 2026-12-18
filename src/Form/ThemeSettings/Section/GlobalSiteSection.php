@@ -12,6 +12,7 @@ use Drupal\solo_utilities\Settings\BoundThemeSettings;
 use Drupal\solo_utilities\Settings\CompatibilityRules;
 use Drupal\solo_utilities\Settings\SchemaBounds;
 use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
+use Drupal\solo_utilities\Upgrade\PostMigrationSteps;
 
 /**
  * The Global Site section.
@@ -449,7 +450,10 @@ final class GlobalSiteSection implements SettingsSectionInterface {
       "#parents" => ['custom_code', 'js_file'],
       "#type" => "textarea",
       "#title" => $this->t("JavaScript dynamic"),
-      "#description" => $this->t("Writes your JavaScript to a dedicated file loaded across your site and cached by browsers, which helps reduce page load times. Your code can use Drupal's core libraries without including them: jQuery, Ajax, Drupal behaviors, drupalSettings and once. Saved in the public file system, in the folder of the theme being edited: @path. The part after custom. changes whenever the code changes, so browsers always load the current file.", ['@path' => 'sites/*/files/solo/THEME/custom.HASH.js']),
+      "#description" => $this->t("Writes your JavaScript to a dedicated file loaded across your site and cached by browsers, which helps reduce page load times. Your code can use Drupal's core libraries without including them: jQuery, Ajax, Drupal behaviors, drupalSettings and once. Saved in the public file system, in the folder of the theme being edited: @path. The part after custom. changes whenever the code changes, so browsers always load the current file. Solo 2 renamed many Solo 1 classes and ids; updates never change this code, so check it against the <a href=\":list\">list of renamed classes and ids</a>.", [
+        '@path' => 'sites/*/files/solo/THEME/custom.HASH.js',
+        ':list' => PostMigrationSteps::CLASS_LIST_URL,
+      ]),
       "#default_value" => $settings->get('custom_code.js_file'),
     ];
   }

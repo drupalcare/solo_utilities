@@ -99,27 +99,28 @@ final class SettingsUpgradeHooks {
       $this->postUpdateRegistry->filterOutInvokedUpdatesByExtension('solo_utilities');
       throw new \RuntimeException('Solo settings were not migrated for: ' . implode(', ', $failed) . '. Those themes are unchanged; see the log, then run updates again.');
     }
-    // The post-updates that read the migrated settings would be skipped here
-    // too, so they run now, in their post-update order. All are idempotent:
-    // on failure the re-opened post-updates repeat them safely.
-    // The other post-updates have nothing to do on a new install: no role
-    // holds a Color Schemes Rules permission and no rule exists before this
-    // module, and migrateAll() already normalized every choice setting.
+    // The post-updates that read the migrated settings would be skipped here,
+    // so they run now. All are idempotent: a failed run can repeat them.
+    // The other post-updates need nothing on a new install.
     try {
+      $soloOneFiles = $this->steps->deleteSoloOneDynamicFiles();
       $renamed = $this->steps->renameInlineCssClasses();
       $raised = $this->steps->raisePopupLoginZindex();
       $renamedDynamic = $this->steps->renameDynamicCssClasses();
+      $dynamicJs = $this->steps->checkDynamicJs();
     }
     catch (\Throwable $e) {
       $this->postUpdateRegistry->filterOutInvokedUpdatesByExtension('solo_utilities');
-      throw new \RuntimeException('Solo settings were migrated, but renaming the inline or Dynamic CSS classes or raising the popup login z-index failed (' . $e::class . '). See the log, then run updates again.', 0, $e);
+      throw new \RuntimeException('Solo settings were migrated, but renaming the inline or Dynamic CSS classes, raising the popup login z-index or removing the Solo 1 Dynamic CSS/JS files failed (' . $e::class . '). See the log, then run updates again.', 0, $e);
     }
-    // Solo's post-update, which triggered this install, returns this text so
-    // the site owner sees the same facts as on a site that had the module.
+    // Solo's post-update returns this text, so the owner sees the same facts
+    // as a site with the module.
     $this->steps->rememberInstallSummary(
       'Solo Utilities enabled. Solo settings checked for ' . $checked . ' theme(s); changed for ' . count($changed) . ($changed !== [] ? ': ' . implode(', ', $changed) : '') . '. '
       . PostMigrationSteps::describeRename($renamed) . ' ' . PostMigrationSteps::describeZindex($raised) . ' '
-      . PostMigrationSteps::describeRename($renamedDynamic, 'Dynamic CSS')
+      . PostMigrationSteps::describeRename($renamedDynamic, 'Dynamic CSS') . ' '
+      . PostMigrationSteps::describeSoloOneFiles($soloOneFiles) . ' '
+      . PostMigrationSteps::describeDynamicJs($dynamicJs)
     );
   }
 

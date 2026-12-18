@@ -21,7 +21,7 @@ final class GeneratedAssets {
    * @param string $customCss
    *   The stylesheet the site builder typed; goes in custom.<hash>.css.
    * @param string $inlineCss
-   *   The typed CSS box, checked and minified; goes in inline.<hash>.css.
+   *   The CSS injector box, checked and minified; printed in the head.
    * @param string $customJs
    *   The script the site builder typed; goes in custom.<hash>.js.
    * @param string $preloaderCss

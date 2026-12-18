@@ -182,10 +182,8 @@ final class StoredClassMigrator {
   /**
    * Renames classes and ids in Solo's Dynamic CSS setting only.
    *
-   * The upgrade runs this without asking, as it does for the inline CSS:
-   * both are CSS the site owner typed into Solo's own settings. Dynamic JS
-   * changes only through drush solo:migrate-classes --stored, which reports
-   * before it writes.
+   * Dynamic JS is not changed here; drush solo:migrate-classes --stored reports
+   * it first.
    *
    * @param bool $apply
    *   Whether to save the changes.
@@ -197,6 +195,25 @@ final class StoredClassMigrator {
    */
   public function dynamicCss(bool $apply, ?RollbackLog $log = NULL): array {
     return $this->migrateCustomCode(array_intersect_key(self::CUSTOM_CODE, ['custom_code.css_file' => TRUE]), $apply, $log);
+  }
+
+  /**
+   * Lists Solo 1 names in each Solo theme's Dynamic JS, without changing it.
+   *
+   * @return array<string, int>
+   *   Names found, keyed by the theme of every Solo theme with Dynamic JS.
+   */
+  public function dynamicJsFindings(): array {
+    $found = [];
+    foreach ($this->detection->chainOnDisk() as $theme) {
+      $js = $this->configFactory->get($theme . '.settings')->get('custom_code.js_file');
+      if (!is_string($js) || trim($js) === '') {
+        continue;
+      }
+      $result = $this->engine->migrate($js, 'stored.js');
+      $found[$theme] = count($result['changes']) + count($result['notes']);
+    }
+    return $found;
   }
 
   /**

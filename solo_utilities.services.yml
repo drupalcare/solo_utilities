@@ -239,6 +239,8 @@ services:
       - '@Drupal\solo_utilities\Theme\SoloThemeDetectionInterface'
       - '@database'
       - '@datetime.time'
+      - '@file_system'
+      - '@logger.channel.solo_utilities'
       - '@?inline_block.usage'
   Drupal\solo_utilities\Upgrade\UpgradeOverview:
     autowire: false

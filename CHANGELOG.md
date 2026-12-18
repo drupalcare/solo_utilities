@@ -7,6 +7,11 @@ All notable changes to Solo Utilities are listed here. The format follows [Keep 
 ### Fixed
 
 - The update now also renames Solo 1 classes and ids in the Dynamic CSS setting, as it already did for the inline CSS. Before, CSS such as `#page-wrapper` or `#main-container-inner` stayed on its Solo 1 name and no longer matched anything. Sites that already ran the 2.0.0 updates get the rename on their next `drush updatedb`. Dynamic JS still changes only through `drush solo:migrate-classes <theme> --stored`. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
+- The update deletes the Solo 1 copies `files/solo/css/solo-css-dynamic.css` and `files/solo/js/solo-js-dynamic.js`, which Solo 2 no longer reads. A file is kept, and named in the update message, when no Solo theme setting holds its code, because it is then the only copy. Run `drush cr` after the update: a service changed. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
+- JavaScript dynamic is now a library, `solo_utilities/theme-script--THEME`, like CSS dynamic (`solo_utilities/theme-settings--THEME`). Each Solo theme and sub-theme has its own pair, in `sites/*/files/solo/THEME/`. Both are aggregated like any library and load after every theme file. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
+- The update never rewrites JavaScript dynamic. It now names every Solo theme that has some, with the Solo 1 names found in it and a link to the list of renamed classes and ids; the same link is under the JavaScript dynamic field. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
+- CSS injector prints in the head on every page again, as `<style id="solo-css-injector">`, the same as Solo 1. It no longer writes `inline.HASH.css`; the update deletes the ones Solo Utilities 2.0.0 wrote. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
+- Removed the Solo 1 library `solo/theme-css-dynamic` (old name `solo/solo-css-dynamic`), which loaded `files/solo/css/solo-css-dynamic.css`; Solo Utilities attaches the CSS dynamic file itself. A sub-theme that attaches the old library gets nothing; a sub-theme that names it in `libraries-override` or `libraries-extend` must remove that line, or Drupal reports the library as missing. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
 
 ## 2.0.0 - 2026-12-10
 

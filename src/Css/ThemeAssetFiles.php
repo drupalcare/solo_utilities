@@ -8,6 +8,7 @@ use Drupal\Core\Cache\CacheTagsInvalidatorInterface;
 use Drupal\Core\File\Exception\FileException;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
+use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
 use Psr\Log\LoggerInterface;
 
@@ -60,18 +61,6 @@ final class ThemeAssetFiles {
   }
 
   /**
-   * The URI of the typed inline CSS box.
-   *
-   * @param string $theme
-   *   The theme machine name.
-   * @param string $css
-   *   The file's content.
-   */
-  public function inlineCssUri(string $theme, string $css): string {
-    return $this->uri($theme, 'inline', 'css', $css);
-  }
-
-  /**
    * The URI of the typed script.
    *
    * @param string $theme
@@ -108,6 +97,20 @@ final class ThemeAssetFiles {
   }
 
   /**
+   * Whether a docroot-relative path names a script this class generates.
+   *
+   * Matches with or without the leading slash, which the library parser drops.
+   *
+   * @param string $path
+   *   A script path, as a JavaScript asset's data holds it.
+   */
+  public function isGeneratedScript(string $path): bool {
+    $base = trim(PublicStream::basePath(), '/');
+    $pattern = '#^/?' . preg_quote($base . '/solo/', '#') . '[a-z0-9_]+/custom\.[0-9a-f]{' . self::HASH_LENGTH . '}\.js$#D';
+    return $base !== '' && preg_match($pattern, $path) === 1;
+  }
+
+  /**
    * Brings a Solo theme's files in line with its settings.
    *
    * Logs refused field names, so this is the one place they are reported: on a
@@ -134,12 +137,13 @@ final class ThemeAssetFiles {
     $changed = FALSE;
     $settings = $this->sync($theme, 'settings', 'css', $assets->settingsCss, $changed);
     $custom_css = $this->sync($theme, 'custom', 'css', $assets->customCss, $changed);
-    $inline_css = $this->sync($theme, 'inline', 'css', $assets->inlineCss, $changed);
+    // The injector prints in the head, so any inline.HASH.css file is removed.
+    $this->removeOthers($theme, 'inline', 'css', NULL, $changed);
     $custom_js = $this->sync($theme, 'custom', 'js', $assets->customJs, $changed);
     if ($changed) {
       $this->invalidateLibraries();
     }
-    return $settings && $custom_css && $inline_css && $custom_js;
+    return $settings && $custom_css && $custom_js;
   }
 
   /**

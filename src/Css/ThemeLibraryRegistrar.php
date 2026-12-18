@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Drupal\solo_utilities\Css;
 
+use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
 
 /**
- * Defines one library per Solo theme for its generated stylesheets.
+ * Defines the libraries of each Solo theme's generated stylesheets and script.
  *
  * Uses the same library shape as paragraphs_bundles and w3css_paragraphs.
  *
@@ -24,6 +25,16 @@ final class ThemeLibraryRegistrar {
    * Prefix of a library name; the theme machine name follows.
    */
   private const LIBRARY_PREFIX = 'theme-settings--';
+
+  /**
+   * Prefix of a script library name; the theme machine name follows.
+   */
+  private const SCRIPT_LIBRARY_PREFIX = 'theme-script--';
+
+  /**
+   * The library holding what typed JavaScript may use without including it.
+   */
+  public const SCRIPT_DEPENDENCY = 'solo/theme-js-dynamic';
 
   /**
    * The aggregation group of the generated stylesheets.
@@ -55,12 +66,43 @@ final class ThemeLibraryRegistrar {
   }
 
   /**
+   * The script library name of a theme.
+   *
+   * @param string $theme
+   *   The theme machine name.
+   */
+  public function scriptLibraryName(string $theme): string {
+    return self::SCRIPT_LIBRARY_PREFIX . $theme;
+  }
+
+  /**
+   * The docroot-relative path a generated script is registered by.
+   *
+   * Not the public:// URI: locale throws on a colon in a script path, which
+   * would make every page HTTP 500. The leading slash stops the library parser
+   * prefixing the module's directory.
+   *
+   * @param string $uri
+   *   The generated script's public:// URI.
+   *
+   * @return string|null
+   *   The path with a leading slash, or NULL when the public files directory
+   *   is outside the docroot; the attacher then prints a deferred tag.
+   */
+  public function scriptPath(string $uri): ?string {
+    $raw = PublicStream::basePath();
+    $base = trim($raw, '/');
+    // An absolute path or a stream URL (vfs://) is not under the docroot.
+    if ($base === '' || str_starts_with($raw, '/') || str_contains($raw, ':') || !str_starts_with($uri, 'public://')) {
+      return NULL;
+    }
+    return '/' . $base . '/' . substr($uri, strlen('public://'));
+  }
+
+  /**
    * Builds the libraries of every installed Solo theme.
    *
-   * @return array<string, array{
-   *   header: bool,
-   *   css: array<string, array<string, array<string, mixed>>>
-   *   }>
+   * @return array<string, array<string, mixed>>
    *   Library definitions keyed by library name.
    */
   public function buildLibraries(): array {
@@ -69,11 +111,21 @@ final class ThemeLibraryRegistrar {
       if (!$this->themeDetection->isInHierarchy($theme)) {
         continue;
       }
-      $css = $this->stylesheets($theme, $this->builder->build($theme));
+      $assets = $this->builder->build($theme);
+      $css = $this->stylesheets($theme, $assets);
       if ($css !== []) {
         $libraries[$this->libraryName($theme)] = [
           'header' => FALSE,
           'css' => ['theme' => $css],
+        ];
+      }
+      $path = $assets->customJs === '' ? NULL : $this->scriptPath($this->files->customJsUri($theme, $assets->customJs));
+      if ($path !== NULL) {
+        $libraries[$this->scriptLibraryName($theme)] = [
+          'header' => FALSE,
+          // No attributes: core never aggregates a script that has them.
+          'js' => [$path => []],
+          'dependencies' => [self::SCRIPT_DEPENDENCY],
         ];
       }
     }
@@ -86,14 +138,13 @@ final class ThemeLibraryRegistrar {
    * The public:// URI and not a URL: the library parser treats a leading slash
    * as docroot-relative, which breaks sites in a subdirectory.
    *
-   * Typed CSS has its own file so that an unclosed brace in it cannot swallow
-   * the generated rules in the same file, and its `@import` stays first.
+   * Typed CSS has its own file, so an unclosed brace cannot swallow the
+   * generated rules.
    *
-   * Order is the insertion order of this array, with no weights (custom CSS
-   * weights are deprecated in drupal:11.5.0): the files share one library,
-   * one category and one group, so core keeps them in this order. Region
-   * colors and back to top first; typed CSS next, so the site owner has the
-   * last word; the typed CSS box last, as before.
+   * Order is the array's insertion order, with no weights (custom CSS weights
+   * are deprecated in drupal:11.5.0): region colors and back to top first, CSS
+   * dynamic last. The CSS injector is not a file; it prints in the head
+   * (AssetAttacher::attachInjector()).
    *
    * @param string $theme
    *   The theme machine name.
@@ -113,10 +164,6 @@ final class ThemeLibraryRegistrar {
       $uri = $this->files->customCssUri($theme, $assets->customCss);
       $css[$uri] = ['minified' => TRUE];
     }
-    if ($assets->inlineCss !== '') {
-      $uri = $this->files->inlineCssUri($theme, $assets->inlineCss);
-      $css[$uri] = ['minified' => TRUE];
-    }
     return $css;
   }
 
@@ -134,6 +181,25 @@ final class ThemeLibraryRegistrar {
     foreach ($css as $key => $options) {
       if ($this->files->isGeneratedStylesheet((string) ($options['data'] ?? $key))) {
         $css[$key]['group'] = self::GROUP;
+      }
+    }
+  }
+
+  /**
+   * Moves the generated script after every theme script.
+   *
+   * A module script defaults to JS_DEFAULT (0), before theme scripts (JS_THEME,
+   * 100); this group keeps the site owner's code last, as the stylesheets are.
+   *
+   * @param array<string, array<string, mixed>> $javascript
+   *   The page's JavaScript assets keyed by data, as hook_js_alter() passes
+   *   them.
+   */
+  public function moveScriptAfterThemes(array &$javascript): void {
+    foreach ($javascript as $key => $options) {
+      $data = (string) ($options['data'] ?? $key);
+      if ($this->files->isGeneratedScript($data)) {
+        $javascript[$key]['group'] = self::GROUP;
       }
     }
   }

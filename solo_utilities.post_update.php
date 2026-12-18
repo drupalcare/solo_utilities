@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Drupal\Core\Utility\UpdateException;
+use Drupal\solo_utilities\Css\ThemeAssetFiles;
 use Drupal\solo_utilities\Settings\ChoiceNormalizer;
 use Drupal\solo_utilities\Theme\SoloThemeDetection;
 use Drupal\solo_utilities\Upgrade\PostMigrationSteps;
@@ -262,4 +263,35 @@ function solo_utilities_post_update_rename_classes_in_dynamic_css(): string {
     throw new UpdateException('Solo Dynamic CSS classes were not renamed: ' . $e->getMessage() . ' Nothing was changed; run updates again.');
   }
   return PostMigrationSteps::describeRename($result, 'Dynamic CSS');
+}
+
+/**
+ * Deletes the Solo 1 Dynamic CSS and JS files that Solo 2 no longer reads.
+ */
+function solo_utilities_post_update_remove_solo1_dynamic_files(): string {
+  // Runs before rename_classes_in_dynamic_css, while the settings
+  // still hold the Solo 1 text.
+  // A file whose code no Solo theme setting holds is kept and named.
+  $message = PostMigrationSteps::describeSoloOneFiles(\Drupal::service(PostMigrationSteps::class)->deleteSoloOneDynamicFiles());
+  $files = \Drupal::service(ThemeAssetFiles::class);
+  // Rebuilding removes the inline.HASH.css injector files that 2.0.0 wrote.
+  foreach (array_keys(\Drupal::service(SoloThemeDetection::class)->installedThemes()) as $theme) {
+    $files->rebuild($theme);
+  }
+  return $message;
+}
+
+/**
+ * Names the Solo themes whose Dynamic JS needs a person to check it.
+ */
+function solo_utilities_post_update_warn_dynamic_js(): string {
+  // The update never rewrites Dynamic JS. This only warns, in the update output
+  // and the site log.
+  try {
+    $found = \Drupal::service(PostMigrationSteps::class)->checkDynamicJs();
+  }
+  catch (\RuntimeException $e) {
+    throw new UpdateException('Solo Dynamic JS was not checked: ' . $e->getMessage() . ' Nothing was changed; run updates again.');
+  }
+  return PostMigrationSteps::describeDynamicJs($found);
 }

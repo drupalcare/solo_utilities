@@ -281,9 +281,9 @@ final class ThemeCssBuilder {
   /**
    * Reads the typed CSS box, checked and minified.
    *
-   * It was a style tag, where text that can end the tag must not pass, so the
-   * same check applies now that it is a file: a refused box emits nothing and
-   * its field name is reported.
+   * It prints as a style tag in the head, as in Solo 1, so text that can end
+   * the tag must not pass: a refused box emits nothing and its field name is
+   * reported.
    *
    * @param \Drupal\solo_utilities\Settings\BoundThemeSettings $settings
    *   The theme's settings.
@@ -295,11 +295,13 @@ final class ThemeCssBuilder {
     if ($css === '') {
       return '';
     }
+    // Checked after minifying: removing a comment can join `</sty` and `le>`.
+    $css = $this->minify($css);
     if (!$this->validator->isSafeStylesheet($css)) {
       $refused[] = 'custom_code.inline_css';
       return '';
     }
-    return $this->minify($css);
+    return $css;
   }
 
   /**

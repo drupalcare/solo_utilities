@@ -111,6 +111,7 @@ class ThemeDetectionDriftTest extends TestCase {
   private const UNSCOPED_HOOKS = [
     'AssetHooks.php:library_info_build' => 'Registers the generated libraries; they are only attached by themes that use them.',
     'AssetHooks.php:css_alter' => 'Reorders stylesheets; acts only on libraries the registrar owns.',
+    'AssetHooks.php:js_alter' => 'Reorders scripts; acts only on the script the registrar owns.',
     'LibraryHooks.php:library_info_alter' => 'Scoped by the extension name (solo), not by the active theme.',
     'SettingsUpgradeHooks.php:themes_installed' => 'Install-time migration and cache reset; runs for any theme install.',
     'SettingsUpgradeHooks.php:themes_uninstalled' => 'Resets the detection cache after any uninstall.',

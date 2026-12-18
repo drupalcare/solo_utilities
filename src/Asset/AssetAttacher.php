@@ -80,6 +80,7 @@ final class AssetAttacher {
     $this->addCacheTags($build, $settings);
     $assets = $this->builder->build($theme);
 
+    $this->attachInjector($build, $assets);
     $this->attachStylesheets($build, $theme, $assets);
     $this->attachCustomScript($build, $theme, $assets);
   }
@@ -199,8 +200,9 @@ final class AssetAttacher {
     $this->files->invalidateLibraries();
 
     if ($assets->customCss !== '') {
-      if ($this->validator->isSafeStylesheet($assets->customCss)) {
-        $this->attachStyleTag($build, 'solo_custom_css', $this->builder->minify($assets->customCss));
+      $custom = $this->builder->minify($assets->customCss);
+      if ($this->validator->isSafeStylesheet($custom)) {
+        $this->attachStyleTag($build, 'solo_custom_css', $custom);
       }
       else {
         // In a file `<` is valid CSS, but it can end a style tag. The file is
@@ -211,9 +213,19 @@ final class AssetAttacher {
     if ($assets->settingsCss !== '') {
       $this->attachStyleTag($build, 'solo_settings_css', $assets->settingsCss);
     }
-    // For this one response the typed box prints in the head, before every
-    // stylesheet, as it did before it had a file. The next request uses the
-    // file. The id stays so a site's own selector on it keeps working.
+  }
+
+  /**
+   * Prints the CSS injector box in the head on every page, as Solo 1 did.
+   *
+   * ThemeCssBuilder refuses a box that could end the style element.
+   *
+   * @param array<mixed> $build
+   *   A render array to attach to.
+   * @param \Drupal\solo_utilities\Css\GeneratedAssets $assets
+   *   What the theme's settings produce.
+   */
+  private function attachInjector(array &$build, GeneratedAssets $assets): void {
     if ($assets->inlineCss !== '') {
       $this->attachStyleTag($build, 'inline_css', $assets->inlineCss, ['id' => 'solo-css-injector']);
     }
@@ -244,11 +256,11 @@ final class AssetAttacher {
   }
 
   /**
-   * Attaches the typed script as a deferred tag.
+   * Attaches the typed script as the theme's script library.
    *
-   * Not a library: locale's scan of JavaScript assets refuses a public:// URI
-   * (recorded in solo.libraries.yml). The hashed name replaces 1.x's query
-   * string, as new content has a new URL.
+   * When the file was just written, or the library names an older file, this
+   * response gets a deferred tag; the libraries are rebuilt for the next
+   * request.
    *
    * @param array<mixed> $build
    *   A render array to attach to.
@@ -265,6 +277,14 @@ final class AssetAttacher {
     if (!$this->files->exists($uri) && !$this->files->rebuild($theme)) {
       return;
     }
+    $path = $this->registrar->scriptPath($uri);
+    if ($path !== NULL && $this->scriptLibraryIsCurrent($theme, $path)) {
+      $build['#attached']['library'][] = ThemeLibraryRegistrar::EXTENSION . '/' . $this->registrar->scriptLibraryName($theme);
+      return;
+    }
+    if ($path !== NULL) {
+      $this->files->invalidateLibraries();
+    }
     $this->attachSoloLibrary($build, $theme, 'custom_code.js_file', 'theme-js-dynamic');
     $build['#attached']['html_head'][] = [
       [
@@ -277,6 +297,22 @@ final class AssetAttacher {
       ],
       'solo_js_dynamic',
     ];
+  }
+
+  /**
+   * Tells whether the registered script library holds exactly this file.
+   *
+   * @param string $theme
+   *   The theme machine name.
+   * @param string $path
+   *   The docroot-relative path the settings call for.
+   */
+  private function scriptLibraryIsCurrent(string $theme, string $path): bool {
+    $library = $this->libraryDiscovery->getLibraryByName(ThemeLibraryRegistrar::EXTENSION, $this->registrar->scriptLibraryName($theme));
+    if (!is_array($library)) {
+      return FALSE;
+    }
+    return array_column($library['js'] ?? [], 'data') === [ltrim($path, '/')];
   }
 
   /**
@@ -377,6 +413,9 @@ final class AssetAttacher {
         '#tag' => 'style',
         '#attributes' => $attributes,
         '#value' => Markup::create($css),
+        // Core closes a noscript head tag (Big Pipe's) with no line break,
+        // so a tag after it would share its line in the page source.
+        '#prefix' => "\n",
       ],
       $key,
     ];

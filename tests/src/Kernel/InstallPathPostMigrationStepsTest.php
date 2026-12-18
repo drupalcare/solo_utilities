@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\solo_utilities\Kernel;
 
+use Drupal\Core\File\FileSystemInterface;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\solo_utilities\Upgrade\PostMigrationSteps;
 use PHPUnit\Framework\Attributes\Group;
@@ -12,12 +13,10 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * A 1.0.39 site that gets this module from Solo's post-update is fully moved.
  *
- * WHY THIS EXISTS. On a Solo 1.x site without this module, Solo's post-update
- * installs it, and core then marks every post-update of the new module as
- * already run. Only hook_modules_installed is left to move the stored
- * settings. It used to run the settings migration alone, so the inline CSS
- * class rename and the popup login z-index raise never ran on those sites.
- * Each assertion below goes red if hook_modules_installed skips its step.
+ * On a Solo 1.x site, Solo's post-update installs this module, and core marks
+ * its post-updates as already run, so hook_modules_installed must run every
+ * step.
+ * Each assertion below goes red if it skips one.
  *
  * The site is built the way 1.0.39 left it: Solo installed (in core.extension
  * only, as Solo 2 cannot be installed without this module) and solo.settings
@@ -60,6 +59,11 @@ class InstallPathPostMigrationStepsTest extends KernelTestBase {
   }
 
   /**
+   * Solo 1 Dynamic CSS, with one id already on its Solo 2 name.
+   */
+  private const SOLO_ONE_DYNAMIC_CSS = "#page-wrapper { font-size: 0.95rem; }\n@media (min-width: 62rem) { #main-container-inner { grid-template-columns: 14fr 72fr 14fr; } }\n#solo-header { margin: 0; }";
+
+  /**
    * Writes solo.settings on its Solo 1 keys, as a 1.0.39 database holds it.
    *
    * @param int $z_index
@@ -68,8 +72,7 @@ class InstallPathPostMigrationStepsTest extends KernelTestBase {
   private function writeSoloOneSettings(int $z_index): void {
     $this->container->get('config.storage')->write('solo.settings', [
       'site_css_injector' => ".bottom-box { color: #333; }\n.not-a-solo-class { margin: 0; }",
-      // The CSS from issue 3647798, plus an id already on its Solo 2 name.
-      'site_css_dynamic' => "#page-wrapper { font-size: 0.95rem; }\n@media (min-width: 62rem) { #main-container-inner { grid-template-columns: 14fr 72fr 14fr; } }\n#solo-header { margin: 0; }",
+      'site_css_dynamic' => self::SOLO_ONE_DYNAMIC_CSS,
       'popup_login_z_index' => $z_index,
     ]);
     $this->container->get('config.factory')->reset('solo.settings');
@@ -103,11 +106,117 @@ class InstallPathPostMigrationStepsTest extends KernelTestBase {
   }
 
   /**
-   * A site that already ran the 2.0.0 updates gets its Dynamic CSS renamed.
+   * Writes a Solo 1 Dynamic CSS or JS file, as Solo 1 left it in public://.
+   *
+   * @param string $key
+   *   The setting key the file was written from.
+   * @param string $code
+   *   The file's content.
+   */
+  private function writeSoloOneDynamicFile(string $key, string $code): string {
+    $uri = PostMigrationSteps::SOLO1_DYNAMIC_FILES[$key];
+    $file_system = $this->container->get('file_system');
+    $directory = $file_system->dirname($uri);
+    $file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY);
+    file_put_contents($uri, $code);
+    return $uri;
+  }
+
+  /**
+   * The Solo 1 Dynamic CSS file goes when a setting holds the same code.
+   *
+   * The file holds the Solo 1 text; the install path renames the setting
+   * after this check, so the match is made before any rename.
+   */
+  public function testInstallDeletesSoloOneFileWhenSettingHoldsTheCode(): void {
+    $uri = $this->writeSoloOneDynamicFile('custom_code.css_file', self::SOLO_ONE_DYNAMIC_CSS);
+    $this->assertFileExists($uri, 'Control: the Solo 1 file exists before the install.');
+
+    $this->container->get('module_installer')->install(['solo_utilities']);
+
+    $this->assertFileDoesNotExist($uri, 'The Solo 1 Dynamic CSS file was deleted on the install path.');
+    $summary = \Drupal::service(PostMigrationSteps::class)->takeInstallSummary();
+    $this->assertStringContainsString('Solo 1 Dynamic CSS/JS files deleted: ' . $uri . '.', (string) $summary);
+  }
+
+  /**
+   * A Solo 1 file whose code no setting holds is kept: it is the only copy.
+   */
+  public function testPostUpdateKeepsSoloOneFileWhenNoSettingHoldsTheSameCode(): void {
+    $this->container->get('module_installer')->install(['solo_utilities']);
+    $this->container->get('config.factory')->getEditable('solo.settings')
+      ->set('custom_code.css_file', '#solo-header { margin: 0; }')
+      ->set('custom_code.js_file', "console.log('kept');")
+      ->save();
+    $css = $this->writeSoloOneDynamicFile('custom_code.css_file', '#page-wrapper { line-height: 1.4; }');
+    $js = $this->writeSoloOneDynamicFile('custom_code.js_file', "console.log('only copy');");
+    $this->container->get('module_handler')->loadInclude('solo_utilities', 'php', 'solo_utilities.post_update');
+
+    $message = solo_utilities_post_update_remove_solo1_dynamic_files();
+
+    $this->assertFileExists($css, 'Other code in the setting does not make the CSS file a copy.');
+    $this->assertFileExists($js, 'Other code in the setting does not make the JS file a copy.');
+    $this->assertStringContainsString('Kept, because no Solo theme setting holds the same code: ' . $css . ', ' . $js, $message);
+  }
+
+  /**
+   * The update deletes the injector file Solo Utilities 2.0.0 wrote.
+   */
+  public function testPostUpdateDeletesInjectorFile(): void {
+    $this->container->get('module_installer')->install(['solo_utilities']);
+    $this->config('system.theme')->set('default', 'solo')->save();
+    $uri = 'public://solo/solo/inline.0123456789.css';
+    $directory = 'public://solo/solo';
+    $this->container->get('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY);
+    file_put_contents($uri, 'a{color:red}');
+    $this->container->get('module_handler')->loadInclude('solo_utilities', 'php', 'solo_utilities.post_update');
+
+    solo_utilities_post_update_remove_solo1_dynamic_files();
+
+    $this->assertFileDoesNotExist($uri);
+  }
+
+  /**
+   * A Solo 1 JS file goes when a setting holds the same code.
+   */
+  public function testPostUpdateDeletesSoloOneJsFileWhenSettingHoldsTheCode(): void {
+    $this->container->get('module_installer')->install(['solo_utilities']);
+    $code = "console.log('copy');\n";
+    $this->container->get('config.factory')->getEditable('solo.settings')->set('custom_code.js_file', $code)->save();
+    $uri = $this->writeSoloOneDynamicFile('custom_code.js_file', $code);
+    $this->container->get('module_handler')->loadInclude('solo_utilities', 'php', 'solo_utilities.post_update');
+
+    $message = solo_utilities_post_update_remove_solo1_dynamic_files();
+
+    $this->assertFileDoesNotExist($uri);
+    $this->assertStringContainsString('deleted: ' . $uri . '.', $message);
+  }
+
+  /**
+   * Dynamic JS is never rewritten, and the update names it with the list link.
+   */
+  public function testPostUpdateWarnsAboutDynamicJsAndLeavesIt(): void {
+    $this->container->get('module_installer')->install(['solo_utilities']);
+    $js = "document.querySelector('#page-wrapper');";
+    $this->container->get('config.factory')->getEditable('solo.settings')->set('custom_code.js_file', $js)->save();
+    $this->container->get('module_handler')->loadInclude('solo_utilities', 'php', 'solo_utilities.post_update');
+
+    $message = solo_utilities_post_update_warn_dynamic_js();
+
+    $this->assertSame($js, $this->container->get('config.factory')->get('solo.settings')->get('custom_code.js_file'), 'Dynamic JS is left as typed.');
+    $this->assertStringContainsString('solo (1 Solo 1 name(s) found)', $message);
+    $this->assertStringContainsString(PostMigrationSteps::CLASS_LIST_URL, $message);
+
+    $this->container->get('config.factory')->getEditable('solo.settings')->set('custom_code.js_file', '')->save();
+    $this->assertSame('Solo Dynamic JS: none.', solo_utilities_post_update_warn_dynamic_js(), 'No Dynamic JS, no warning.');
+  }
+
+  /**
+   * The update renames Solo 1 ids in Dynamic CSS on a site with Solo 2 keys.
    */
   public function testPostUpdateRenamesDynamicCssOnUpdatedSite(): void {
     $this->container->get('module_installer')->install(['solo_utilities']);
-    // As a site left by the 2.0.0 updates: Solo 2 keys, Solo 1 ids in the box.
+    // Solo 2 keys with Solo 1 ids in the stored CSS.
     $this->container->get('config.factory')->getEditable('solo.settings')
       ->set('custom_code.css_file', "#page-wrapper { line-height: 1.4; }")
       ->save();
