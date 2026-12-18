@@ -69,9 +69,37 @@ final class PostMigrationSteps {
    *   When the class map cannot be read; nothing was changed.
    */
   public function renameInlineCssClasses(): array {
+    return self::countRows($this->storedClassMigrator()->inlineCss(TRUE));
+  }
+
+  /**
+   * Renames Solo 1 classes and ids in the Dynamic CSS setting.
+   *
+   * Reads custom_code.css_file, so it must run after the settings migration.
+   * Like the inline CSS, this is CSS the site owner typed into Solo's own
+   * settings, and a Solo 1 id left in it (#page-wrapper) matches nothing in
+   * Solo 2. Solo writes the stylesheet file again from the changed setting.
+   *
+   * @return array{renamed: int, review: int}
+   *   Lines renamed, and items left for a person to check.
+   *
+   * @throws \RuntimeException
+   *   When the class map cannot be read; nothing was changed.
+   */
+  public function renameDynamicCssClasses(): array {
+    return self::countRows($this->storedClassMigrator()->dynamicCss(TRUE));
+  }
+
+  /**
+   * Builds the stored-settings migrator with a freshly read class map.
+   *
+   * @throws \RuntimeException
+   *   When the class map cannot be read.
+   */
+  private function storedClassMigrator(): StoredClassMigrator {
     // The class map is a data file read on each call, as the drush command
     // does; a broken map file throws here, before any write.
-    $migrator = new StoredClassMigrator(
+    return new StoredClassMigrator(
       SoloClassMap::migrator(),
       $this->configFactory,
       $this->entityTypeManager,
@@ -81,7 +109,18 @@ final class PostMigrationSteps {
       $this->time,
       $this->inlineBlockUsage,
     );
-    $rows = $migrator->inlineCss(TRUE);
+  }
+
+  /**
+   * Counts renamed lines and review notes in migrator rows.
+   *
+   * @param list<array{note: string}> $rows
+   *   The rows a StoredClassMigrator method returned.
+   *
+   * @return array{renamed: int, review: int}
+   *   Lines renamed, and items left for a person to check.
+   */
+  private static function countRows(array $rows): array {
     $renamed = count(array_filter($rows, static fn (array $row): bool => $row['note'] === ''));
     return ['renamed' => $renamed, 'review' => count($rows) - $renamed];
   }
@@ -112,13 +151,15 @@ final class PostMigrationSteps {
   }
 
   /**
-   * Describes the result of renameInlineCssClasses() in one sentence.
+   * Describes the result of a rename step in one sentence.
    *
    * @param array{renamed: int, review: int} $result
-   *   The result of renameInlineCssClasses().
+   *   The result of renameInlineCssClasses() or renameDynamicCssClasses().
+   * @param string $setting
+   *   The setting's name as the site owner sees it in the report.
    */
-  public static function describeRename(array $result): string {
-    $message = 'Solo inline CSS: ' . $result['renamed'] . ' line(s) renamed.';
+  public static function describeRename(array $result, string $setting = 'inline CSS'): string {
+    $message = 'Solo ' . $setting . ': ' . $result['renamed'] . ' line(s) renamed.';
     if ($result['review'] > 0) {
       $message .= ' ' . $result['review'] . ' item(s) to check by hand: run drush solo:migrate-classes <theme> --stored to list them.';
     }

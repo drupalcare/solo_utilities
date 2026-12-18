@@ -68,13 +68,15 @@ class InstallPathPostMigrationStepsTest extends KernelTestBase {
   private function writeSoloOneSettings(int $z_index): void {
     $this->container->get('config.storage')->write('solo.settings', [
       'site_css_injector' => ".bottom-box { color: #333; }\n.not-a-solo-class { margin: 0; }",
+      // The CSS from issue 3647798, plus an id already on its Solo 2 name.
+      'site_css_dynamic' => "#page-wrapper { font-size: 0.95rem; }\n@media (min-width: 62rem) { #main-container-inner { grid-template-columns: 14fr 72fr 14fr; } }\n#solo-header { margin: 0; }",
       'popup_login_z_index' => $z_index,
     ]);
     $this->container->get('config.factory')->reset('solo.settings');
   }
 
   /**
-   * Installing the module renames inline CSS classes and raises the z-index.
+   * Installing the module renames inline and Dynamic CSS, raises the z-index.
    */
   public function testInstallRunsTheStepsCoreMarksAsRun(): void {
     // Control: the fixture really is on Solo 1 names before the install.
@@ -90,6 +92,32 @@ class InstallPathPostMigrationStepsTest extends KernelTestBase {
     $this->assertStringNotContainsString('.bottom-box ', $css);
     $this->assertStringContainsString('.not-a-solo-class', $css, 'A class that is not Solo\'s is left alone.');
     $this->assertSame(10000, (int) $settings->get('popup_login.z_index'), 'A z-index below the sidebar menu layer was raised on the install path.');
+
+    $dynamic = $settings->get('custom_code.css_file');
+    $this->assertIsString($dynamic, 'The settings migration moved the Dynamic CSS to its Solo 2 key.');
+    $this->assertStringContainsString('#solo-page-wrapper {', $dynamic, 'The Solo 1 id in the Dynamic CSS was renamed on the install path.');
+    $this->assertStringContainsString('#solo-main-container-inner {', $dynamic, 'An id inside a media query was renamed too.');
+    $this->assertStringNotContainsString('#page-wrapper', $dynamic);
+    $this->assertStringContainsString('#solo-header {', $dynamic, 'An id already on its Solo 2 name is left alone.');
+    $this->assertStringNotContainsString('solo-solo-', $dynamic, 'No id is prefixed twice.');
+  }
+
+  /**
+   * A site that already ran the 2.0.0 updates gets its Dynamic CSS renamed.
+   */
+  public function testPostUpdateRenamesDynamicCssOnUpdatedSite(): void {
+    $this->container->get('module_installer')->install(['solo_utilities']);
+    // As a site left by the 2.0.0 updates: Solo 2 keys, Solo 1 ids in the box.
+    $this->container->get('config.factory')->getEditable('solo.settings')
+      ->set('custom_code.css_file', "#page-wrapper { line-height: 1.4; }")
+      ->save();
+    $this->container->get('module_handler')->loadInclude('solo_utilities', 'php', 'solo_utilities.post_update');
+
+    $message = solo_utilities_post_update_rename_classes_in_dynamic_css();
+
+    $this->assertSame('#solo-page-wrapper { line-height: 1.4; }', $this->container->get('config.factory')->get('solo.settings')->get('custom_code.css_file'));
+    $this->assertStringContainsString('Solo Dynamic CSS: 1 line(s) renamed.', $message);
+    $this->assertStringContainsString('Solo Dynamic CSS: 0 line(s) renamed.', solo_utilities_post_update_rename_classes_in_dynamic_css(), 'A second run changes nothing.');
   }
 
   /**
@@ -117,6 +145,7 @@ class InstallPathPostMigrationStepsTest extends KernelTestBase {
     $this->assertStringContainsString('changed for 1: solo', $summary, 'The theme whose settings changed is named.');
     $this->assertStringContainsString('Solo inline CSS: 1 line(s) renamed.', $summary, 'The renamed class count is reported.');
     $this->assertStringContainsString('raised to 10000 where it was below 5002: solo 1000.', $summary, 'The raised z-index theme is reported.');
+    $this->assertStringContainsString('Solo Dynamic CSS: 2 line(s) renamed.', $summary, 'The renamed Dynamic CSS lines are reported.');
     $this->assertNull($steps->takeInstallSummary(), 'The summary is handed over once.');
   }
 

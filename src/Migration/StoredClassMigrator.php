@@ -176,12 +176,49 @@ final class StoredClassMigrator {
    *   One row per changed line or review note.
    */
   public function customCode(bool $apply, ?RollbackLog $log = NULL): array {
+    return $this->migrateCustomCode(self::CUSTOM_CODE, $apply, $log);
+  }
+
+  /**
+   * Renames classes and ids in Solo's Dynamic CSS setting only.
+   *
+   * The upgrade runs this without asking, as it does for the inline CSS:
+   * both are CSS the site owner typed into Solo's own settings. Dynamic JS
+   * changes only through drush solo:migrate-classes --stored, which reports
+   * before it writes.
+   *
+   * @param bool $apply
+   *   Whether to save the changes.
+   * @param \Drupal\solo_utilities\Migration\RollbackLog|null $log
+   *   Receives the configuration before and after each save, when given.
+   *
+   * @return list<array{store: string, name: string, path: string, before: string, after: string, note: string}>
+   *   One row per changed line or review note.
+   */
+  public function dynamicCss(bool $apply, ?RollbackLog $log = NULL): array {
+    return $this->migrateCustomCode(array_intersect_key(self::CUSTOM_CODE, ['custom_code.css_file' => TRUE]), $apply, $log);
+  }
+
+  /**
+   * Renames classes in the given custom code settings of every Solo theme.
+   *
+   * @param array<string, array{string, string}> $settings
+   *   Setting keys, each with its label and the file type it holds.
+   * @param bool $apply
+   *   Whether to save the changes.
+   * @param \Drupal\solo_utilities\Migration\RollbackLog|null $log
+   *   Receives the configuration before and after each save, when given.
+   *
+   * @return list<array{store: string, name: string, path: string, before: string, after: string, note: string}>
+   *   One row per changed line or review note.
+   */
+  private function migrateCustomCode(array $settings, bool $apply, ?RollbackLog $log): array {
     $rows = [];
     foreach ($this->detection->chainOnDisk() as $theme) {
       $name = $theme . '.settings';
       $config = $this->configFactory->getEditable($name);
       $changed = [];
-      foreach (self::CUSTOM_CODE as $key => [$store, $filename]) {
+      foreach ($settings as $key => [$store, $filename]) {
         $code = $config->get($key);
         if (!is_string($code) || trim($code) === '') {
           continue;

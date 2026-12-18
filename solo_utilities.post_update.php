@@ -242,3 +242,24 @@ function solo_utilities_post_update_raise_popup_login_z_index(): string {
   $changed = \Drupal::service(PostMigrationSteps::class)->raisePopupLoginZindex();
   return PostMigrationSteps::describeZindex($changed);
 }
+
+/**
+ * Renames Solo 1 classes and ids in the Dynamic CSS setting.
+ *
+ * A Solo 1 id typed there (#page-wrapper, #main-container-inner) matches
+ * nothing in Solo 2, so the site owner's own CSS silently stopped applying
+ * (https://www.drupal.org/project/solo/issues/3647798). Sites that already
+ * ran the 2.0.0 updates get it here; the rename is idempotent.
+ */
+function solo_utilities_post_update_rename_classes_in_dynamic_css(): string {
+  // Runs after migrate_theme_settings (post-updates run in name order), so
+  // the setting is at its Solo 2 key, custom_code.css_file. Dynamic JS is
+  // left to drush solo:migrate-classes --stored, which reports first.
+  try {
+    $result = \Drupal::service(PostMigrationSteps::class)->renameDynamicCssClasses();
+  }
+  catch (\RuntimeException $e) {
+    throw new UpdateException('Solo Dynamic CSS classes were not renamed: ' . $e->getMessage() . ' Nothing was changed; run updates again.');
+  }
+  return PostMigrationSteps::describeRename($result, 'Dynamic CSS');
+}

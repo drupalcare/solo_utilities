@@ -2,6 +2,12 @@
 
 All notable changes to Solo Utilities are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The last 1.x release is 1.0.10.
 
+## Unreleased
+
+### Fixed
+
+- The update now also renames Solo 1 classes and ids in the Dynamic CSS setting, as it already did for the inline CSS. Before, CSS such as `#page-wrapper` or `#main-container-inner` stayed on its Solo 1 name and no longer matched anything. Sites that already ran the 2.0.0 updates get the rename on their next `drush updatedb`. Dynamic JS still changes only through `drush solo:migrate-classes <theme> --stored`. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
+
 ## 2.0.0 - 2026-12-10
 
 Changes since 1.0.10.
