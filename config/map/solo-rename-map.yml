@@ -75,7 +75,7 @@ libraries:
   'solo/solo-cookies': {new: 'solo/theme-cookies', action: alias}
   'solo/solo-cotton-candy-whispers': {new: 'solo/scheme-cotton-candy-whispers', action: alias}
   'solo/solo-crimson-denim-night': {new: 'solo/scheme-crimson-denim-night', action: alias}
-  'solo/solo-css-dynamic': {new: 'solo/REMOVED: Solo Utilities attaches the CSS dynamic file files/solo/<theme>/custom.HASH.css itself; delete this line', action: report-only}
+  'solo/solo-css-dynamic': {new: 'solo/theme-css-dynamic', action: alias}
   'solo/solo-debug': {new: 'solo/debug-menu', action: alias}
   'solo/solo-deep-ocean-shadows': {new: 'solo/scheme-deep-ocean-shadows', action: alias}
   'solo/solo-deep-sea-echo': {new: 'solo/scheme-deep-sea-echo', action: alias}
