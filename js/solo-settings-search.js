@@ -1,6 +1,8 @@
 /**
- * @param Drupal
- * @param once
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Function} once
+ *   Core's once() helper, so each element is set up one time.
  * @file
  * Filters the Solo settings navigation by section, field label or help text.
  */
