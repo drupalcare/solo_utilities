@@ -69,7 +69,7 @@
         };
 
         // Filter options on category change
-        categorySelect.addEventListener('change', function () {
+        categorySelect.addEventListener('change', function filterByCategory() {
           filterThemeOptions(this.value);
         });
 
