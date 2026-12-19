@@ -15,8 +15,8 @@ use Drupal\solo_utilities\Upgrade\SettingsMap;
  *
  * Core gives this provider no interface, so the decorator has to extend the
  * class. It overrides the only public method and never calls the parent, so the
- * parent's constructor is not needed. Which names are old comes from the shipped
- * map: this module holds no list.
+ * parent's constructor is not needed. Which names are old comes from the
+ * shipped map: this module holds no list.
  *
  * @internal
  */

@@ -12,7 +12,8 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
  * The settings of one named theme, carrying their own cache metadata.
  *
  * Pass this object to CacheableMetadata::addCacheableDependency(), or read
- * getCacheTags(), so output built from a setting is invalidated when it changes.
+ * getCacheTags(), so output built from a setting is invalidated when it
+ * changes.
  *
  * Built by SettingsReader::forTheme() only.
  *

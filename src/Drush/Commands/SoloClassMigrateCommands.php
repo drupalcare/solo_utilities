@@ -564,7 +564,7 @@ final class SoloClassMigrateCommands extends DrushCommands {
   }
 
   /**
-   * Lists Solo files under sites/<site>/files that hold old names; never writes.
+   * Lists Solo files under sites/<site>/files with old names; never writes.
    *
    * Owner decision OD3: files there are reported only. Solo generates its own
    * from the Dynamic CSS and Dynamic JS settings, which --stored rewrites.

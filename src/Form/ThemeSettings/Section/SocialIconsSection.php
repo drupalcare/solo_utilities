@@ -64,8 +64,8 @@ final class SocialIconsSection implements SettingsSectionInterface {
     $form["solo_settings"]["settings_social_icons"]["general_settings"]["social_icons__color"] = [
       "#parents" => ['social_icons', 'color'],
       "#type" => "textfield",
-      // Long enough for a var() reference; 7 only fitted a hex color, which made
-      // the "enter var(--name)" advice impossible to follow.
+      // Long enough for a var() reference; 7 only fitted a hex color, which
+      // made the "enter var(--name)" advice impossible to follow.
       "#size" => 20,
       "#title" => $this->t("Change social media default colors"),
       "#description" => $this->t("A hex color such as #1877f2, an rgb() value, transparent, currentcolor, or a custom property reference such as var(--solo-fb). A bare property name like --solo-fb will not work: browsers ignore it and the icons stay gray. Leave empty to use each network's default color."),

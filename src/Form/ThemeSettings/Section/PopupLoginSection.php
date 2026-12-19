@@ -149,7 +149,8 @@ final class PopupLoginSection implements SettingsSectionInterface {
         ],
       ];
 
-      // Style method setting - This controls ONLY how display property is applied.
+      // Style method setting - This controls ONLY how display property is
+      // applied.
       $form["solo_settings"]["settings_{$region}"]["advanced_settings"]["popup_login__use_inline_styles"] = [
         "#parents" => ['popup_login', 'use_inline_styles'],
         "#type" => "checkbox",

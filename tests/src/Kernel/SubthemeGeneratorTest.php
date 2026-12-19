@@ -71,7 +71,7 @@ class SubthemeGeneratorTest extends KernelTestBase {
   }
 
   /**
-   * A parent folder outside the Drupal root is refused before anything is written.
+   * A parent folder outside the Drupal root is refused before any write.
    */
   public function testParentOutsideTheRootIsRefused(): void {
     $outside = sys_get_temp_dir() . '/solo-subtheme-outside-' . bin2hex(random_bytes(6));

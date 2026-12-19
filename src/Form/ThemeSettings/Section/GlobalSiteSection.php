@@ -870,7 +870,8 @@ final class GlobalSiteSection implements SettingsSectionInterface {
     $form["solo_settings"]["settings_global_misc"]["preloader"]["appearance"]["preloader__logo__opacity"] = $this->bounds->applyTo($form["solo_settings"]["settings_global_misc"]["preloader"]["appearance"]["preloader__logo__opacity"], 'preloader.logo.opacity');
 
     $preloader_app = &$form["solo_settings"]["settings_global_misc"]["preloader"]["appearance"];
-    // Order: text color, background color, background opacity (opacity is merged with bg as rgba in CSS).
+    // Order: text color, background color, background opacity (opacity is
+    // merged with bg as rgba in CSS).
     $preloader_app["preloader__colors__text"] = $this->elements->colorSwatch($settings, 'preloader.colors.text', $this->t('Text'));
     $preloader_app["preloader__colors__text"]['#attributes']['class'] = array_merge(
       $preloader_app["preloader__colors__text"]['#attributes']['class'] ?? [],

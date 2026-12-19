@@ -6,7 +6,8 @@
  *
  * Install this module only when "drush solo:preflight" reports a caller. Every
  * function is a one-line forwarder to a Solo Utilities service; there is no
- * logic here. Tell callers to change to the service, then uninstall this module.
+ * logic here. Tell callers to change to the service, then uninstall this
+ * module.
  */
 
 declare(strict_types=1);
@@ -17,7 +18,8 @@ use Drupal\solo_utilities\Service\ReadmeRenderer;
 use Drupal\solo_utilities\Theme\SoloThemeDetection;
 
 // These are the Solo 1 function names that sub-themes call; the names are the
-// public API this module exists to keep, so the module prefix rule cannot apply.
+// public API this module exists to keep, so the module prefix rule cannot
+// apply.
 // phpcs:disable Drupal.NamingConventions.ValidFunctionName.InvalidPrefix
 
 /**

@@ -114,7 +114,8 @@ final class ThemeAssetFiles {
    * Brings a Solo theme's files in line with its settings.
    *
    * Logs refused field names, so this is the one place they are reported: on a
-   * save and on a rebuild, never on every page view. Any other theme is refused.
+   * save and on a rebuild, never on every page view. Any other theme is
+   * refused.
    *
    * @param string $theme
    *   The theme machine name.

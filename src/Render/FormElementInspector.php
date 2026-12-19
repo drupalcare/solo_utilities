@@ -75,8 +75,8 @@ final class FormElementInspector {
    * Marks entity reference fields, at any depth, for styling and behaviors.
    *
    * An entity_autocomplete gets data-entity-type, data-bundle and the wrapper
-   * class solo-form__entity-ref. A select with #entity_type gets the wrapper class
-   * solo-form__entity-select.
+   * class solo-form__entity-ref. A select with #entity_type gets the wrapper
+   * class solo-form__entity-select.
    *
    * @param array<mixed> $elements
    *   The form elements, changed in place.

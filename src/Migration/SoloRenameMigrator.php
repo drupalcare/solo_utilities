@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Drupal\solo_utilities\Migration;
 
 /**
- * Rewrites renamed library ids, JavaScript names and CSS variables; reports files.
+ * Rewrites renamed library ids, JS names and CSS variables; reports files.
  *
  * Works beside ClassMigrator, which handles class names and ids. The rows come
  * from SoloRenameMap::rows(), already decoded, so no row is copied into PHP.

@@ -92,7 +92,8 @@ final class SearchResultsSection implements SettingsSectionInterface {
         "#weight" => -6,
       ];
 
-      // List of content types for filtering search results conditional visibility.
+      // List of content types for filtering search results conditional
+      // visibility.
       $form["solo_settings"]["settings_search"]["content_types"]["search__result_content_types"] = [
         "#parents" => ['search', 'result_content_types'],
         "#type" => "checkboxes",

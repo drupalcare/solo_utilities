@@ -7,7 +7,7 @@ namespace Drupal\solo_utilities\Migration;
 use Drupal\Component\Serialization\Yaml;
 
 /**
- * Loads the renames made after Solo 1: classes, libraries, files, JS, variables.
+ * Loads the renames since Solo 1: classes, libraries, files, JS, variables.
  *
  * The rows live once, in config/map/solo-rename-map.yml (classes, libraries,
  * files, JavaScript names) and config/map/solo-variable-map.yml (CSS custom

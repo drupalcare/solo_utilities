@@ -7,9 +7,10 @@ namespace Drupal\solo_utilities\Settings;
 /**
  * The one reader of the bounds Solo's settings schema declares.
  *
- * The schema (solo_theme_settings, generated from scripts/settings-gen/solo-2.0-constraints.yml)
- * owns every numeric range and text length. The settings form and the CSS
- * builder ask here instead of carrying a number of their own.
+ * The schema (solo_theme_settings, generated from
+ * scripts/settings-gen/solo-2.0-constraints.yml) owns every numeric range and
+ * text length. The settings form and the CSS builder ask here instead of
+ * carrying a number of their own.
  *
  * A stored value outside its bound is clamped when it is read for display or
  * for CSS and is never rewritten, so a site that stored 70 under a 60 limit can

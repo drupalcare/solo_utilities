@@ -269,8 +269,9 @@ final class SoloReadinessScanner {
   /**
    * Finds code that uses a Solo setting by a name the migration changes.
    *
-   * Read one file at a time and line by line, so a key passed through a variable
-   * or set on another line is reported as "check by hand", not as clear.
+   * Read one file at a time and line by line, so a key passed through a
+   * variable or set on another line is reported as "check by hand", not as
+   * clear.
    *
    * @return list<array{type: string, file: string, line: int, detail: string}>
    *   The findings.

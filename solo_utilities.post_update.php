@@ -24,8 +24,9 @@ function solo_utilities_post_update_migrate_theme_settings(array &$sandbox): str
   // Core records a post-update as done only when it returns, and aborts the
   // ones after a failure. So a failed theme keeps updb red and a re-run retries
   // it, skipping finished themes by their data. A site that installs this
-  // module during the same update gets the migration from hook_modules_installed
-  // instead: core marks a new module's post-updates as already run.
+  // module during the same update gets the migration from
+  // hook_modules_installed instead: core marks a new module's post-updates as
+  // already run.
   $migrator = \Drupal::service(SettingsMigrator::class);
 
   if (!isset($sandbox['themes'])) {

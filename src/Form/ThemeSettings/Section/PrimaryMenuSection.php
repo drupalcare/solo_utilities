@@ -55,8 +55,8 @@ final class PrimaryMenuSection implements SettingsSectionInterface {
         "#id" => "edit-menu-layout-alignment",
       ];
 
-      // An empty alignment falls back on the justify option. A stored "center" flag
-      // is folded into the alignment by the settings migration.
+      // An empty alignment falls back on the justify option. A stored "center"
+      // flag is folded into the alignment by the settings migration.
       $menu_alignment = $settings->string('menus.primary.alignment');
       if ($menu_alignment === "") {
         $menu_alignment = $settings->bool('menus.primary.justify_content') ? "justify" : "none";

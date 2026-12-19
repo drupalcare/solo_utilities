@@ -28,8 +28,8 @@ use PHPUnit\Framework\TestCase;
  * the check is about the namespace, not the name. It covers both
  * wrappers, including any the kernel test does not invoke.
  *
- * Red-proofed against the 1.0.8 .module: 7 calls flagged (the .module now has 2 wrappers). Reads files as
- * text, so it runs on every core version.
+ * Red-proofed against the 1.0.8 .module: 7 calls flagged (the .module now has 2
+ * wrappers). Reads files as text, so it runs on every core version.
  *
  * @group solo_utilities
  *

@@ -17,7 +17,8 @@ use Drupal\solo_utilities\Theme\SoloThemeDetectionInterface;
  * custom settings during module uninstallation.
  *
  * The migration supports converting from various legacy formats (visible, TRUE,
- * '1', etc.) to standardized visibility values (visible, visually_hidden, none).
+ * '1', etc.) to standardized visibility values (visible, visually_hidden,
+ * none).
  *
  * @internal
  */

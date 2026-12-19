@@ -246,7 +246,8 @@ final class ThemeCssBuilder {
     if ($style === 'logo' || $style === 'logo_text') {
       $declarations[] = '--solo-preloader-logo-width:' . $this->clampedInteger($settings, 'preloader.logo.width', 160, $refused) . 'px';
       $declarations[] = '--solo-preloader-logo-height:' . $this->clampedInteger($settings, 'preloader.logo.height', 80, $refused) . 'px';
-      // A stored 0 means fully opaque, as in 1.x: a hidden logo is never wanted.
+      // A stored 0 means fully opaque, as in 1.x: a hidden logo is never
+      // wanted.
       $declarations[] = '--solo-preloader-logo-opacity:' . $this->validator->alphaFromPercent($this->clampedInteger($settings, 'preloader.logo.opacity', 100, $refused) ?: 100);
     }
     if ($style === 'text' || $style === 'logo_text') {

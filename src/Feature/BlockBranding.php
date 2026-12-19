@@ -124,7 +124,7 @@ final class BlockBranding {
   }
 
   /**
-   * Whether the shipped logo is drawn: only by Solo itself as the default theme.
+   * Whether the shipped logo is drawn: only when Solo is the default theme.
    *
    * A sub-theme never gets it. The caller must carry config:system.theme.
    *

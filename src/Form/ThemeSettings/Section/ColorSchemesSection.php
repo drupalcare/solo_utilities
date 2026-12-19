@@ -60,7 +60,8 @@ final class ColorSchemesSection implements SettingsSectionInterface {
       "#id" => "edit-color-scheme-selection",
     ];
 
-    // The chosen scheme decides the category; the validator stores it from there.
+    // The chosen scheme decides the category; the validator stores it from
+    // there.
     $form["solo_settings"]["settings_predefined_theme"]["color_scheme_selection"]["color_scheme__category"] = [
       "#parents" => ['color_scheme', 'category'],
       "#type" => "value",
@@ -68,8 +69,8 @@ final class ColorSchemesSection implements SettingsSectionInterface {
     ];
 
     // Server-rendered radios: selection needs no script, and arrow keys, screen
-    // readers and forced colors come with the native input. The script only adds
-    // the tabs and the selected name.
+    // readers and forced colors come with the native input. The script only
+    // adds the tabs and the selected name.
     $categories = $this->options->themeCategory();
     $schemes = ['none' => $categories['none']] + $this->options->predefinedTheme();
     $category = $settings->string('color_scheme.category');
@@ -102,7 +103,8 @@ final class ColorSchemesSection implements SettingsSectionInterface {
    *   The translated name.
    *
    * @return \Drupal\Component\Render\MarkupInterface
-   *   The markup of the label. The image is decorative: the name labels the input.
+   *   The markup of the label. The image is decorative: the name labels the
+   *   input.
    */
   private function thumbnail(string $value, string $label): MarkupInterface {
     $file = $value === 'none' ? 'none' : (explode('|', $value, 2)[1] ?? $value);
@@ -113,8 +115,8 @@ final class ColorSchemesSection implements SettingsSectionInterface {
   /**
    * Places each radio in a titled grid of its category.
    *
-   * This is the shape without script as well: one heading and grid per category.
-   * The script turns each group into a tab panel.
+   * This is the shape without script as well: one heading and grid per
+   * category. The script turns each group into a tab panel.
    *
    * @param array<string, mixed> $element
    *   The radios element, after core made one radio per option.

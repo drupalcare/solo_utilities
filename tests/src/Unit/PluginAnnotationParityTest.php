@@ -51,7 +51,7 @@ class PluginAnnotationParityTest extends UnitTestCase {
       }
       $source = (string) file_get_contents($file->getPathname());
       $shorts = [];
-      foreach ($this->definitionAttributes($source) as [$short, $docblock]) {
+      foreach ($this->definitionAttributes($source) as [$short]) {
         $shorts[] = $short;
         $attributed[] = $file->getFilename() . ' #[' . $short . ']';
       }
