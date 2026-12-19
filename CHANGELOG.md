@@ -4,6 +4,10 @@ All notable changes to Solo Utilities are listed here. The format follows [Keep 
 
 ## Unreleased
 
+### Added
+
+- The utility class reference under Page wrapper lists `solo-views-row-border` and `solo-sidebar-block-border`, the Solo classes that draw a line between the rows of Views using the Unformatted list style and between the blocks of the sidebars. [#3648132](https://www.drupal.org/project/solo/issues/3648132)
+
 ### Fixed
 
 - The update now also renames Solo 1 classes and ids in the Dynamic CSS setting, as it already did for the inline CSS. Before, CSS such as `#page-wrapper` or `#main-container-inner` stayed on its Solo 1 name and no longer matched anything. Sites that already ran the 2.0.0 updates get the rename on their next `drush updatedb`. Dynamic JS still changes only through `drush solo:migrate-classes <theme> --stored`. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
