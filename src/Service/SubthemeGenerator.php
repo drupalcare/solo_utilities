@@ -98,11 +98,11 @@ final class SubthemeGenerator {
    */
   public function starterPath(): string {
     if (!$this->themeList->exists('solo')) {
-      throw new \RuntimeException((string) $this->t('The Solo theme was not found. Download it first: composer require drupal/solo'));
+      throw new \RuntimeException('The Solo theme was not found. Download it first: composer require drupal/solo');
     }
     $starter = $this->appRoot . '/' . $this->themeList->getPath('solo') . '/' . self::STARTER_FOLDER;
     if (!is_dir($starter)) {
-      throw new \RuntimeException((string) $this->t('The Solo starter folder was not found at @path.', ['@path' => $starter]));
+      throw new \RuntimeException(sprintf('The Solo starter folder was not found at %s.', $starter));
     }
     return $starter;
   }
@@ -140,15 +140,15 @@ final class SubthemeGenerator {
   public function generate(string $machine_name, string $label, string $starter, string $parent): array {
     $destination = $parent . '/' . $machine_name;
     if (file_exists($destination)) {
-      throw new \RuntimeException((string) $this->t('@path already exists. Choose another name or remove that folder.', ['@path' => $destination]));
+      throw new \RuntimeException(sprintf('%s already exists. Choose another name or remove that folder.', $destination));
     }
     $root_prefix = rtrim($this->appRoot, '/') . '/';
     if (!str_starts_with($parent . '/', $root_prefix)) {
-      throw new \RuntimeException((string) $this->t('@path is outside the Drupal root; sub-themes must be created inside it.', ['@path' => $parent]));
+      throw new \RuntimeException(sprintf('%s is outside the Drupal root; sub-themes must be created inside it.', $parent));
     }
     // The starterkit is found by core through its machine name.
     if (!is_file($starter . '/' . self::STARTER_FOLDER . '.starterkit.yml')) {
-      throw new \RuntimeException((string) $this->t('@path is not a starterkit: its .starterkit.yml file is missing.', ['@path' => $starter]));
+      throw new \RuntimeException(sprintf('%s is not a starterkit: its .starterkit.yml file is missing.', $starter));
     }
 
     $command = new GenerateTheme(NULL, $this->appRoot);
