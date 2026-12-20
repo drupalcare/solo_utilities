@@ -15,7 +15,7 @@
   }
 
   Drupal.behaviors.soloUtilitiesColorSchemesRules = {
-    attach(context, settings) {
+    attach(context) {
       const categorySelect = context.querySelector('#edit-theme-category');
       const themeSelect = context.querySelector('#edit-predefined-theme');
 
@@ -80,7 +80,7 @@
   };
 
   Drupal.behaviors.soloUtilitiesAjaxOperations = {
-    attach(context, settings) {
+    attach(context) {
       // Hide all elements with the class .disable.dropbutton__item
       const disableLinks = context.querySelectorAll(
         '.disable.dropbutton__item',
