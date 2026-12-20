@@ -89,6 +89,7 @@ services:
   Drupal\solo_utilities\Feature\CommentPreprocessor: {}
   Drupal\solo_utilities\Feature\Preloader: {}
   Drupal\solo_utilities\Feature\BackToTop: {}
+  Drupal\solo_utilities\Feature\AdminBarOffset: {}
   Drupal\solo_utilities\Feature\Breadcrumb: {}
   Drupal\solo_utilities\Feature\BlockBranding: {}
   Drupal\solo_utilities\Feature\MaintenancePage: {}

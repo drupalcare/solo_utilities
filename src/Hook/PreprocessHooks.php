@@ -6,6 +6,7 @@ namespace Drupal\solo_utilities\Hook;
 
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Hook\Order\Order;
+use Drupal\solo_utilities\Feature\AdminBarOffset;
 use Drupal\solo_utilities\Feature\BackToTop;
 use Drupal\solo_utilities\Feature\HtmlPreprocessor;
 use Drupal\solo_utilities\Feature\PagePreprocessor;
@@ -31,6 +32,7 @@ final class PreprocessHooks {
     private readonly PagePreprocessor $pagePreprocessor,
     private readonly Preloader $preloader,
     private readonly BackToTop $backToTop,
+    private readonly AdminBarOffset $adminBarOffset,
   ) {}
 
   /**
@@ -46,6 +48,7 @@ final class PreprocessHooks {
       $this->htmlPreprocessor->preprocess($variables, $settings);
       $this->preloader->preprocess($variables, $settings);
       $this->backToTop->preprocess($variables, $settings);
+      $this->adminBarOffset->preprocess($variables);
     }
   }
 

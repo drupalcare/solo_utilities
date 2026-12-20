@@ -6,6 +6,7 @@ All notable changes to Solo Utilities are listed here. The format follows [Keep 
 
 ### Added
 
+- Solo's admin bar offset script is attached for users who have core Toolbar or core Navigation and its permission, so Solo's sticky main menu sticks below the admin bar. Visitors never get the script. [#3648184](https://www.drupal.org/project/solo/issues/3648184)
 - The utility class reference under Page wrapper lists `solo-views-row-border` and `solo-sidebar-block-border`, the Solo classes that draw a line between the rows of Views using the Unformatted list style and between the blocks of the sidebars. [#3648132](https://www.drupal.org/project/solo/issues/3648132)
 
 ### Fixed
