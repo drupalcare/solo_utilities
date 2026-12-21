@@ -1,6 +1,7 @@
 /**
  * @file
- * Solo settings form: the region status card and the navigation search.
+ * Solo settings form: the region status card, the navigation search and the
+ * full-width CSS class fields.
  *
  * Every rule is scoped to the settings form. Colors come from the form's own
  * --s-* tokens, so light and dark need no second set of rules.
@@ -201,4 +202,11 @@ form.system-theme-settings .solo-nav__item[hidden],
 form.system-theme-settings .solo-nav__list[hidden],
 form.system-theme-settings .solo-nav__group[hidden] {
   display: none;
+}
+
+/* CSS class fields span the full width, so long class lists stay readable. */
+form.system-theme-settings input.solo-classes-input[type="text"] {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
 }

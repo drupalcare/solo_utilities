@@ -117,6 +117,7 @@ final class SettingsElementFactory {
       '#title' => $this->t('CSS classes only'),
       '#description' => $this->t('Insert any CSS classes here. The CSS should be input by a trusted user (an admin or developer).'),
       '#default_value' => $settings->get($path),
+      '#attributes' => ['class' => ['solo-classes-input']],
     ];
   }
 

@@ -9,6 +9,10 @@ All notable changes to Solo Utilities are listed here. The format follows [Keep 
 - Solo's admin bar offset script is attached for users who have core Toolbar or core Navigation and its permission, so Solo's sticky main menu sticks below the admin bar. Visitors never get the script. [#3648184](https://www.drupal.org/project/solo/issues/3648184)
 - The utility class reference under Page wrapper lists `solo-block-top-border`, `solo-block-bottom-border`, `solo-views-row-top-border` and `solo-views-row-bottom-border`, the Solo classes that draw a line above or under every block, and every row of Views using the Unformatted list style. [#3648132](https://www.drupal.org/project/solo/issues/3648132)
 
+### Changed
+
+- The CSS class fields in the Solo settings (Page wrapper and every region) span the full width of the form, so a long list of classes stays readable.
+
 ### Fixed
 
 - The update now also renames Solo 1 classes and ids in the Dynamic CSS setting, as it already did for the inline CSS. Before, CSS such as `#page-wrapper` or `#main-container-inner` stayed on its Solo 1 name and no longer matched anything. Sites that already ran the 2.0.0 updates get the rename on their next `drush updatedb`. Dynamic JS still changes only through `drush solo:migrate-classes <theme> --stored`. [#3647798](https://www.drupal.org/project/solo/issues/3647798)

@@ -56,6 +56,7 @@ final class PageWrapperSection implements SettingsSectionInterface {
       "#title" => $this->t("Custom CSS classes"),
       "#description" => $this->t("Use predefined utility classes to control layout, spacing and behavior. See <em>Utility class reference</em> below the field."),
       "#default_value" => $settings->get('regions.page_wrapper.classes'),
+      "#attributes" => ['class' => ['solo-classes-input']],
     ];
 
     // The tips use em, not code: the copy script adds a button to every li >
