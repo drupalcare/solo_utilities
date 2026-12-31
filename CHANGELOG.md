@@ -4,6 +4,8 @@ All notable changes to Solo Utilities are listed here. The format follows [Keep 
 
 ## Unreleased
 
+## 2.0.1 - 2026-12-31
+
 ### Added
 
 - Solo's admin bar offset script is attached for users who have core Toolbar or core Navigation and its permission, so Solo's sticky main menu sticks below the admin bar. Visitors never get the script. [#3648184](https://www.drupal.org/project/solo/issues/3648184)
