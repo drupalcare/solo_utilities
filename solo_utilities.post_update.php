@@ -296,3 +296,11 @@ function solo_utilities_post_update_warn_dynamic_js(): string {
   }
   return PostMigrationSteps::describeDynamicJs($found);
 }
+
+/**
+ * Rebuilds the container for the contrast check of the Solo settings form.
+ */
+function solo_utilities_post_update_rebuild_container_contrast_check(): void {
+  // Empty on purpose. A constructor changed, and a pending update makes the
+  // update run rebuild the container.
+}

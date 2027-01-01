@@ -9,14 +9,18 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Render\Element;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\solo_utilities\Asset\SoloLibraryDefinitions;
 
 /**
  * Checks the text and background colors a site builder sets for contrast.
  *
  * A pair is two colors that sit on each other. When both are stored the ratio
  * is a fact, and a ratio below the threshold is an error. When only one is
- * stored the other comes from the color scheme, which changes per scheme, so
- * the pair is checked against every scheme and the failures are a warning.
+ * stored the other comes from the color scheme, so the pair is checked against
+ * the schemes this site uses and the failures are a warning: the chosen scheme
+ * and those of the enabled Color Schemes Rules. Other schemes are left out, or
+ * one color produces warnings about dozens of schemes nobody sees; the check
+ * runs on every save, so choosing another scheme checks that one.
  * Scheme palettes are only read, never changed.
  *
  * Thresholds are WCAG 2.x: 4.5:1 for text, 3:1 for non-text parts such as the
@@ -108,9 +112,24 @@ final class ContrastValidator {
    *   Shows the warnings.
    * @param string $schemes_directory
    *   The directory holding Solo's scheme .yml files.
+   * @param list<string> $rule_schemes
+   *   The ids of the schemes the enabled Color Schemes Rules load.
    */
-  public function validateForm(FormStateInterface $form_state, MessengerInterface $messenger, string $schemes_directory): void {
-    $findings = $this->validate($form_state->getValues(), self::loadSchemes($schemes_directory));
+  public function validateForm(FormStateInterface $form_state, MessengerInterface $messenger, string $schemes_directory, array $rule_schemes = []): void {
+    $used = $rule_schemes;
+    // "None" keeps the stored name, and then no page loads that scheme.
+    $chosen = $form_state->getValue(['color_scheme', 'name']);
+    if (is_string($chosen) && $chosen !== '' && $form_state->getValue(['color_scheme', 'category']) !== 'none') {
+      $used[] = $chosen;
+    }
+    // Compared by library, as the page loads them: an id may lack its prefix.
+    $libraries = array_map(SoloLibraryDefinitions::schemeLibrary(...), $used);
+    $schemes = array_filter(
+      self::loadSchemes($schemes_directory),
+      static fn (string $id): bool => in_array(SoloLibraryDefinitions::schemeLibrary($id), $libraries, TRUE),
+      ARRAY_FILTER_USE_KEY,
+    );
+    $findings = $this->validate($form_state->getValues(), $schemes);
     $complete = $form_state->getCompleteForm();
     foreach ($findings as $finding) {
       // A pair blocks the save only when the user changed one of its colors.
@@ -334,7 +353,7 @@ final class ContrastValidator {
     if ($fg === NULL && $bg === NULL) {
       return;
     }
-    // One side is stored; the other comes from each scheme.
+    // One side is stored; the other comes from each scheme in use.
     $set = $fg ?? $bg;
     $token = $fg === NULL ? $pair['fg_token'] : $pair['bg_token'];
     if (!is_string($token)) {

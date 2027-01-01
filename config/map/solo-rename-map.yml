@@ -12,7 +12,7 @@
 #   report-only  the tool never rewrites: the new name is not one name (a split or a merge), or the place is not safe to edit.
 #                `new` then lists the replacements for a person to pick.
 theme: solo
-counts: {classes: 44, libraries: 348, files: 74, js: 32}
+counts: {classes: 44, libraries: 348, files: 74, js: 33}
 classes:
   'solo-comment-replies': {new: 'solo-comment__replies', action: rewrite}
   'solo-file-button': {new: 'solo-input-file__button', action: rewrite}
@@ -496,7 +496,7 @@ js:
   'comment-replies-toggle': {new: 'solo-comment-replies-toggle', action: rewrite, kind: once-id}
   'soloDetailsAnimation': {new: 'solo-details-animation', action: rewrite, kind: once-id}
   'soloHamburgerInit': {new: 'solo-menu-hamburger-init', action: rewrite, kind: once-id}
-  'soloHamburgerLateInit': {new: 'solo-menu-hamburger-late-init', action: rewrite, kind: once-id}
+  'soloHamburgerLateInit': {new: 'solo-menu-hamburger-init', action: rewrite, kind: once-id}
   'soloMenuDepth': {new: 'solo-menu-depth', action: rewrite, kind: once-id}
   'soloMenuFix': {new: 'solo-menu-submenu-position', action: rewrite, kind: once-id}
   'solo-menu-init': {new: 'solo-menu-main', action: rewrite, kind: once-id}
@@ -515,3 +515,6 @@ js:
   'data-original-tabindex': {new: 'data-solo-original-tabindex', action: alias, kind: data-attribute}
   'data-default-value': {new: 'data-solo-default-value', action: alias, kind: data-attribute}
   'solo-aria-change': {new: 'solo:ariaChange', action: alias, kind: js-event}
+  # Solo 2.0.0 and 2.0.1 set this second name on the same button. It stays last,
+  # so the line numbers in Solo's change map stay right.
+  'solo-menu-hamburger-late-init': {new: 'solo-menu-hamburger-init', action: rewrite, kind: once-id}

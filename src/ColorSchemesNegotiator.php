@@ -100,6 +100,23 @@ final class ColorSchemesNegotiator {
   }
 
   /**
+   * Returns the schemes the enabled rules can load, whatever their conditions.
+   *
+   * @return list<string>
+   *   The scheme ids, each once.
+   */
+  public function enabledSchemes(): array {
+    $schemes = [];
+    foreach ($this->entityTypeManager->getStorage('color_schemes_rule')->loadMultiple() as $rule) {
+      $scheme = $rule instanceof ColorSchemesRule && $rule->getStatus() ? $rule->get('predefined_theme') : NULL;
+      if (is_string($scheme) && $scheme !== '') {
+        $schemes[$scheme] = $scheme;
+      }
+    }
+    return array_values($schemes);
+  }
+
+  /**
    * Evaluates the rules and returns the scheme to load.
    *
    * Returns the same scheme as ::negotiate(). It is kept so code written for

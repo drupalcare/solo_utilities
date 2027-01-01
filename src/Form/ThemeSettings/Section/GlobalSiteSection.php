@@ -606,7 +606,7 @@ final class GlobalSiteSection implements SettingsSectionInterface {
       '#default_value' => $settings->get('preloader.max_display_seconds'),
       '#step' => 1,
       '#field_suffix' => $this->t('sec'),
-      '#description' => $this->t("Fallback only: the preloader hides as soon as the page has loaded (for example, at 2 seconds on a 2-second load). This value is the maximum time to show it if the load event never fires or is delayed."),
+      '#description' => $this->t("The preloader hides as soon as the page has loaded (for example, at 2 seconds on a 2-second load). This value is the longest time it can show: when a page loads slowly, and after a click that starts a file download and does not open a new page."),
     ];
     $form["solo_settings"]["settings_global_misc"]["preloader"]["visibility"]["preloader__max_display_seconds"] = $this->bounds->applyTo($form["solo_settings"]["settings_global_misc"]["preloader"]["visibility"]["preloader__max_display_seconds"], 'preloader.max_display_seconds');
 

@@ -4,8 +4,9 @@ Solo 2 renames its stored settings. Code that calls `getSetting('old_name')` or
 `theme_get_setting('old_name')` would receive NULL with no error. This module
 answers those calls from the new name and logs each old name once.
 
-Install it only when `drush solo:preflight` reports a `settings_call`. Fix each
-reported call, then uninstall this module.
+Install it only when `drush solo:preflight` (Drush 13) reports a
+`settings_call`, or Configuration > System > Solo upgrade lists a "Setting
+read". Fix each reported call, then uninstall this module.
 
 It does not cover `\Drupal::config('<theme>.settings')->get('old_name')`,
 settings-form alters, config writes or overrides in `settings.php`. Those need a

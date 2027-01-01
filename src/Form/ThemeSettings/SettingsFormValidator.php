@@ -10,6 +10,7 @@ use Drupal\Core\Extension\ExtensionPathResolver;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\solo_utilities\ColorSchemesNegotiator;
 use Drupal\solo_utilities\Security\CssValueValidator;
 use Drupal\solo_utilities\Security\UrlSafety;
 use Drupal\solo_utilities\Settings\CompatibilityRules;
@@ -42,6 +43,7 @@ final class SettingsFormValidator {
     protected CssValueValidator $cssValues,
     protected MessengerInterface $messenger,
     protected ExtensionPathResolver $extensionPathResolver,
+    protected ColorSchemesNegotiator $colorSchemesNegotiator,
   ) {}
 
   /**
@@ -65,8 +67,14 @@ final class SettingsFormValidator {
     $this->validateSocialLinks($form_state);
     $this->validateCompatibility($form_state);
     // Color pairs below WCAG contrast: errors when both colors are set here,
-    // warnings naming the schemes that fail when one side comes from a scheme.
-    (new ContrastValidator())->validateForm($form_state, $this->messenger, $this->extensionPathResolver->getPath('theme', 'solo') . '/schemes');
+    // warnings naming the schemes in use that fail when one side comes from a
+    // scheme.
+    (new ContrastValidator())->validateForm(
+      $form_state,
+      $this->messenger,
+      $this->extensionPathResolver->getPath('theme', 'solo') . '/schemes',
+      $this->colorSchemesNegotiator->enabledSchemes(),
+    );
   }
 
   /**

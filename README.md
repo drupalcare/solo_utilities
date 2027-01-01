@@ -26,11 +26,17 @@ site builders who use Solo and for developers who maintain a Solo sub-theme.
 
 ## Overview
 
+The `drush` commands here need Drush 13. Without it, use Extend,
+`/update.php`, Appearance, Configuration > Development > Performance and
+Configuration > System > Solo upgrade (preflight findings, settings restore);
+`solo:subtheme`, `solo:migrate-classes` and `solo:migrate-classes-rollback`
+have no page, so they need Drush 13.
+
 - **Custom content widths**: Set custom widths for individual content items to
   tailor the
   display of your content.
 - **Create a Solo sub-theme with one command**: `drush solo:subtheme my_theme`
-  (Drush 12 or later). See [Create a sub-theme](#create-a-sub-theme).
+  (Drush 13). See [Create a sub-theme](#create-a-sub-theme).
 - **Solo 1 to Solo 2 upgrade tools**: a readiness check (`drush
   solo:preflight`), the Solo upgrade page, a settings restore (`drush
   solo:settings-restore`) and a class and id renamer (`drush
@@ -243,6 +249,13 @@ The routes, permissions, library names and block third-party setting keys
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
+
+## Upgrading
+
+After updating from 2.0.1 or earlier, run `drush updatedb` (or `drush cr`),
+because a service changed. After your next change to a Color Schemes Rule,
+export the configuration once. Details are in [CHANGELOG.md](CHANGELOG.md). To
+move from Solo 1, follow "Upgrading from Solo 1" in the Solo README.
 
 ## Maintainers
 

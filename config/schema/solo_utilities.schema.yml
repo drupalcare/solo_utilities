@@ -1,52 +1,34 @@
-solo_utilities.color_schemes_rules.*:
+solo_utilities.rule.*:
   type: config_entity
   label: 'Color Schemes Rule'
   mapping:
     id:
-      type: string
+      type: machine_name
       label: 'ID'
     label:
-      type: string
+      type: label
       label: 'Label'
-    status:
-      type: boolean
-      label: 'Status'
+    weight:
+      type: integer
+      label: 'Weight'
+    library:
+      type: string
+      label: 'Library'
     conditions:
       type: sequence
       label: 'Conditions'
       sequence:
-        type: mapping
+        type: condition.plugin.[id]
         label: 'Condition'
-        mapping:
-          id:
-            type: string
-            label: 'Condition ID'
-          settings:
-            type: mapping
-            label: 'Condition settings'
-            mapping:
-              key:
-                type: string
-                label: 'Setting Key'
-              value:
-                type: string
-                label: 'Setting Value'
-          negate:
-            type: boolean
-            label: 'Negate'
+    theme_category:
+      type: string
+      label: 'Theme category'
+    predefined_theme:
+      type: string
+      label: 'Predefined theme'
     conjunction:
       type: string
       label: 'Conjunction'
-    predefined_theme:
-      type: string
-      label: 'Predefined Theme'
-    theme_category:
-      type: string
-      label: 'Theme Category'
-    library:
-      type: string
-      label: 'Library'
-  description: 'Configuration schema for the Color Schemes Rules in Solo Utilities module.'
 
 block.block.*.third_party.solo_utilities:
   type: mapping
