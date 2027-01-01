@@ -43,8 +43,11 @@ final class AssetAttacher {
 
   /**
    * Preloader rules that must paint before any stylesheet loads.
+   *
+   * They are outside the cascade layers, so they win over Solo's stylesheet.
+   * While the overlay leaves, Solo's stylesheet sets its opacity.
    */
-  private const PRELOADER_CRITICAL_CSS = 'html.solo-preloader-enabled #solo-preloader{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;background-color:var(--solo-preloader-bg,transparent);color:var(--r-text,#333)}html.solo-preloader-enabled #solo-preloader .solo-preloader__inner{display:flex;flex-direction:column;align-items:center;gap:1rem}html.solo-preloader-enabled #solo-preloader .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}@media (scripting:none){html.solo-preloader-enabled #solo-preloader{display:none}}';
+  private const PRELOADER_CRITICAL_CSS = 'html.solo-preloader-enabled #solo-preloader{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background-color:var(--solo-preloader-bg,transparent);color:var(--r-text,#333)}html.solo-preloader-enabled #solo-preloader:not(.solo-preloader--hidden){opacity:1;visibility:visible}html.solo-preloader-enabled #solo-preloader .solo-preloader__inner{display:flex;flex-direction:column;align-items:center;gap:1rem}html.solo-preloader-enabled #solo-preloader .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}@media (scripting:none){html.solo-preloader-enabled #solo-preloader{display:none}}';
 
   public function __construct(
     private readonly SettingsReader $settingsReader,

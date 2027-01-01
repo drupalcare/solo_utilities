@@ -6,6 +6,7 @@ All notable changes to Solo Utilities are listed here. The format follows [Keep 
 
 ### Fixed
 
+- The preloader leaves with the transition chosen in the settings again. It stayed fully visible for 0.4 seconds and then disappeared at once.
 - The contrast warnings on the Solo settings form name only the color schemes the site uses: the chosen scheme, and the schemes of the enabled Color Schemes Rules. Before, one region color of your own was compared with every scheme. With no scheme in use, only the colors you set yourself are compared. Run `drush updatedb` or `drush cr` after the update: a service changed. [#3647798](https://www.drupal.org/project/solo/issues/3647798)
 - Color Schemes Rules have a configuration schema again. The schema file described them under a name they are not stored with. Stored rules do not change. The next change to a rule stores its values with the right type (for example `true` instead of `1`), so export the configuration once after it.
 - `drush solo:migrate-classes` renames both older `once()` names of the mobile menu button, `soloHamburgerLateInit` and `solo-menu-hamburger-late-init`, to `solo-menu-hamburger-init`, the only name Solo sets now. Run it again on a sub-theme you migrated with 2.0.0 or 2.0.1 if its scripts use the second name.
