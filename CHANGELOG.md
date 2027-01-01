@@ -2,7 +2,7 @@
 
 All notable changes to Solo Utilities are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The last 1.x release is 1.0.10.
 
-## Unreleased
+## 2.0.2 - 2027-01-01
 
 ### Fixed
 
